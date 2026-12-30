@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLC Cosmic Mastery Console — SPM KSSM Addmath F4 Ch 2: Quadratic Functions</title>
+  <meta name="description" content="Socratic Learning Centre (SLC) interactive HTML/JS Cosmic Mastery Mission Console for SPM KSSM Additional Mathematics Form 4 Chapter 2: Quadratic Functions." />
+  <style>
+    /* =========================================================================
+       SOCRATIC LEARNING CENTRE (SLC) — CONCEPT 3: COSMIC MASTERY MISSION CONSOLE
+       Palette: SLC Dark Blue (#0D1C30 / #07111F), Sunbeam Yellow (#F7C334),
+                Pure White (#FFFFFF) / Chalk Cream (#FAF8F5),
+                Diagnostic Red (#DC2626), Mastery Green (#15803D)
+       ========================================================================= */
+    :root {
+      --slc-white: #FFFFFF;
+      --slc-cream: #FAF8F5;
+      --slc-ink: #0D1C30;
+      --slc-navy: #1E3A5F;
+      --slc-cosmic: #081221;
+      --slc-cosmic-card: #0F1F36;
+      --slc-cosmic-border: rgba(148, 163, 184, 0.20);
+      --slc-yellow: #F7C334;
+      --slc-yellow-hover: #E5B020;
+      --slc-sunlight: #FFF8D6;
+      --slc-sunlight-border: #F3D98B;
+      --slc-slate: #475569;
+      --slc-mist: #CBD5E1;
+      --slc-line: #E2E8F0;
+      --slc-cyan: #38BDF8;
+      --slc-red: #DC2626;
+      --slc-red-bg: #FEF2F2;
+      --slc-red-border: #FECACA;
+      --slc-green: #15803D;
+      --slc-green-bright: #4ADE80;
+      --slc-green-bg: #F0FDF4;
+      --slc-green-border: #BBF7D0;
+      --slc-font-display: 'Archivo Narrow', 'Space Grotesk', 'Arial Narrow', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --slc-font-body: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --slc-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      --slc-radius-sm: 8px;
+      --slc-radius-md: 12px;
+      --slc-radius-lg: 16px;
+      --slc-shadow-md: 0 10px 28px rgba(7, 17, 31, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    html, body {
+      background: var(--slc-cream);
+      color: var(--slc-ink);
+      font-family: var(--slc-font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* =========================================================================
+       1. DARK AUTHORITY COSMIC HEADER + LIVE STAR COUNTER
+       ========================================================================= */
+    .slc-header {
+      background: linear-gradient(90deg, #07111F 0%, #0D1C30 60%, #132845 100%);
+      color: var(--slc-white);
+      border-bottom: 4px solid var(--slc-yellow);
+      padding: 11px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 4px 18px rgba(7, 17, 31, 0.28);
+    }
+
+    .slc-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .slc-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .slc-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      background: var(--slc-ink);
+    }
+
+    .slc-eyebrow {
+      font-family: var(--slc-font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--slc-yellow);
+      text-transform: uppercase;
+    }
+
+    .slc-title {
+      font-family: var(--slc-font-display);
+      font-size: 20.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--slc-white);
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .star-wallet {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(247, 195, 52, 0.14);
+      border: 1.5px solid var(--slc-yellow);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--slc-font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slc-yellow);
+    }
+
+    .slc-pill-subject {
+      font-family: var(--slc-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--slc-yellow);
+      color: var(--slc-ink);
+    }
+
+    /* =========================================================================
+       2. 5-STEP COSMIC MASTERY LADDER (STRICT SEQUENTIAL LOCKS)
+       ========================================================================= */
+    .ladder-wrap {
+      background: var(--slc-cosmic);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 20px;
+    }
+
+    .ladder-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--slc-radius-sm);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      background: var(--slc-cosmic-card);
+      color: var(--slc-white);
+      text-align: left;
+      transition: all 0.18s ease;
+      min-width: 0;
+    }
+
+    .step-btn:hover:not(.locked) {
+      border-color: var(--slc-yellow);
+      transform: translateY(-1px);
+    }
+
+    .step-btn.active {
+      background: linear-gradient(135deg, #173054 0%, #0D1C30 100%);
+      border-color: var(--slc-yellow);
+      box-shadow: 0 0 0 1px var(--slc-yellow), 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .step-btn.completed:not(.active) {
+      border-color: rgba(74, 222, 128, 0.55);
+      background: rgba(21, 128, 61, 0.18);
+    }
+
+    .step-btn.locked {
+      background: rgba(15, 31, 54, 0.45);
+      border-color: rgba(148, 163, 184, 0.12);
+      color: #64748B;
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    .step-emblem {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .step-btn.locked .step-emblem { filter: grayscale(100%) opacity(0.45); }
+
+    .step-meta { min-width: 0; flex: 1; }
+    .step-num {
+      display: block;
+      font-family: var(--slc-font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--slc-yellow);
+      letter-spacing: 0.04em;
+    }
+    .step-btn.locked .step-num { color: #64748B; }
+    .step-btn.completed:not(.active) .step-num { color: var(--slc-green-bright); }
+
+    .step-tier {
+      display: block;
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-state-icon {
+      font-size: 12.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .lock-toast {
+      max-width: 1280px;
+      margin: 8px auto 0;
+      padding: 7px 12px;
+      border-radius: 6px;
+      background: #450A0A;
+      border: 1px solid #DC2626;
+      color: #FECACA;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+    }
+    .lock-toast.show { display: block; animation: fadeIn 0.18s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       2B. STUDENT IDENTITY & GOOGLE SHEETS AUTO-SYNC BAR
+       ========================================================================= */
+    .student-sync-bar {
+      background: var(--slc-white);
+      border-bottom: 1px solid var(--slc-line);
+      padding: 9px 20px;
+      box-shadow: 0 2px 8px rgba(13, 28, 48, 0.04);
+    }
+
+    .student-sync-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sync-identity-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .sync-field-lbl {
+      font-family: var(--slc-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slc-navy);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .sync-input {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1.5px solid var(--slc-mist);
+      background: var(--slc-cream);
+      color: var(--slc-ink);
+      font-family: var(--slc-font-body);
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 170px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sync-input:focus {
+      outline: none;
+      border-color: var(--slc-ink);
+      background: var(--slc-white);
+      box-shadow: 0 0 0 2px rgba(247, 195, 52, 0.35);
+    }
+
+    .sync-input.input-attention {
+      border-color: var(--slc-red);
+      background: var(--slc-red-bg);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
+    }
+
+    .sync-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .sync-status-pill {
+      font-family: var(--slc-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--slc-line);
+      background: var(--slc-cream);
+      color: var(--slc-slate);
+      white-space: nowrap;
+    }
+    .sync-status-pill.syncing {
+      background: var(--slc-sunlight);
+      border-color: var(--slc-sunlight-border);
+      color: var(--slc-ink);
+    }
+    .sync-status-pill.synced {
+      background: var(--slc-green-bg);
+      border-color: var(--slc-green-border);
+      color: var(--slc-green);
+    }
+    .sync-status-pill.warn {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      color: #92400E;
+    }
+    .sync-status-pill.err {
+      background: var(--slc-red-bg);
+      border-color: var(--slc-red-border);
+      color: var(--slc-red);
+    }
+
+    .sync-mini-btn {
+      font-family: var(--slc-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1.5px solid var(--slc-ink);
+      background: var(--slc-yellow);
+      color: var(--slc-ink);
+      transition: transform 0.12s ease, background 0.14s ease;
+      white-space: nowrap;
+    }
+    .sync-mini-btn:hover { background: var(--slc-yellow-hover); transform: translateY(-1px); }
+
+    .sync-mini-btn.secondary {
+      background: var(--slc-white);
+      color: var(--slc-ink);
+      border-color: var(--slc-mist);
+    }
+    .sync-mini-btn.secondary:hover {
+      border-color: var(--slc-ink);
+      background: var(--slc-cream);
+    }
+
+    /* =========================================================================
+       3. MAIN WORKSPACE & MISSION BRIEFING BANNER
+       ========================================================================= */
+    .main-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 20px 30px;
+    }
+
+    .mission-banner {
+      background: var(--slc-ink);
+      color: var(--slc-white);
+      border-radius: var(--slc-radius-md);
+      border-left: 5px solid var(--slc-yellow);
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--slc-shadow-md);
+    }
+
+    .mission-banner.goal-hit {
+      border-left-color: var(--slc-green-bright);
+      background: linear-gradient(90deg, #0B261C 0%, #0D1C30 70%);
+    }
+
+    .mission-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .mission-hero-emblem {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .mission-tags-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .bloom-tag {
+      font-family: var(--slc-font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(247, 195, 52, 0.18);
+      color: var(--slc-yellow);
+      border: 1px solid rgba(247, 195, 52, 0.4);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .goal-live-pill {
+      font-family: var(--slc-font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: #BAE6FD;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .goal-live-pill.ok {
+      background: rgba(34, 197, 94, 0.22);
+      color: #86EFAC;
+      border-color: #4ADE80;
+    }
+
+    .mission-instruction {
+      font-size: 13.5px;
+      color: #F8FAFC;
+      line-height: 1.45;
+    }
+    .mission-instruction strong { color: var(--slc-yellow); }
+
+    .scroll-action-btn {
+      background: var(--slc-yellow);
+      color: var(--slc-ink);
+      font-family: var(--slc-font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: var(--slc-radius-sm);
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .scroll-action-btn:hover { background: var(--slc-yellow-hover); transform: translateY(-1px); }
+
+    /* =========================================================================
+       4. CONSOLE SPLIT STAGE: GRAPH VIEWPORT (LEFT) + TELEMETRY/CONTROLS (RIGHT)
+       ========================================================================= */
+    .console-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.36fr) minmax(320px, 0.94fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .slc-card {
+      background: var(--slc-white);
+      border: 1px solid var(--slc-line);
+      border-radius: var(--slc-radius-md);
+      box-shadow: 0 2px 10px rgba(13, 28, 48, 0.05);
+    }
+
+    .viewport-card {
+      background: var(--slc-cosmic);
+      border: 1.5px solid #1E3A5F;
+      border-radius: var(--slc-radius-md);
+      overflow: hidden;
+      box-shadow: var(--slc-shadow-md);
+    }
+
+    .viewport-topbar {
+      background: #07111F;
+      color: var(--slc-white);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .eq-live-banner {
+      font-family: var(--slc-font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slc-yellow);
+    }
+
+    .drag-hint-pill {
+      font-family: var(--slc-font-mono);
+      font-size: 11px;
+      color: #BAE6FD;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 350px;
+      max-height: 525px;
+      background: radial-gradient(circle at 50% 45%, #102340 0%, #091526 70%, #050D1A 100%);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .canvas-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 190px;
+      height: 190px;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #quadCanvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #quadCanvas.dragging { cursor: grabbing; }
+
+    .viewport-bottombar {
+      background: #0B192E;
+      padding: 9px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .console-chip-btn {
+      font-family: var(--slc-font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(203, 213, 225, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0;
+      transition: all 0.14s ease;
+    }
+    .console-chip-btn:hover { border-color: var(--slc-yellow); color: var(--slc-white); }
+    .console-chip-btn.active {
+      background: var(--slc-yellow);
+      color: var(--slc-ink);
+      border-color: var(--slc-yellow);
+      font-weight: 700;
+    }
+
+    /* Step 4 Inequality Bar inside viewport */
+    .ineq-bar {
+      background: #132845;
+      padding: 8px 14px;
+      border-top: 1px solid rgba(247, 195, 52, 0.3);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ineq-bar.show { display: flex; }
+
+    .ineq-op-btn {
+      font-family: var(--slc-font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .ineq-op-btn.active {
+      background: var(--slc-yellow);
+      color: var(--slc-ink);
+      border-color: var(--slc-yellow);
+    }
+
+    /* =========================================================================
+       5. RIGHT CONSOLE STACK: TELEMETRY, 3 SLIDERS & STEP-SPECIFIC TOOLS
+       ========================================================================= */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .dark-telemetry-card {
+      background: var(--slc-ink);
+      color: var(--slc-white);
+      border-radius: var(--slc-radius-md);
+      padding: 13px 14px;
+      border-bottom: 3px solid var(--slc-yellow);
+      box-shadow: var(--slc-shadow-md);
+    }
+
+    .eq-dual-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--slc-radius-sm);
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .eq-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .eq-tag {
+      font-family: var(--slc-font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #94A3B8;
+      text-transform: uppercase;
+    }
+
+    .eq-formula {
+      font-family: var(--slc-font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slc-yellow);
+    }
+
+    .tele-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tele-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--slc-radius-sm);
+      padding: 8px 10px;
+    }
+
+    .tele-lbl {
+      font-family: var(--slc-font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: #94A3B8;
+      text-transform: uppercase;
+    }
+
+    .tele-num {
+      font-family: var(--slc-font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slc-white);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sliders Card */
+    .sliders-card { padding: 14px; }
+
+    .section-eyebrow {
+      font-family: var(--slc-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slc-navy);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slider-row { margin-bottom: 12px; }
+    .slider-row:last-child { margin-bottom: 0; }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .slider-lbl { font-size: 13px; font-weight: 700; color: var(--slc-ink); }
+    .slider-sub { font-size: 11.5px; font-weight: 500; color: var(--slc-slate); }
+
+    .slider-pill {
+      font-family: var(--slc-font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--slc-sunlight);
+      border: 1px solid var(--slc-sunlight-border);
+      color: var(--slc-ink);
+      padding: 1px 8px;
+      border-radius: 5px;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--slc-line);
+      accent-color: var(--slc-ink);
+      cursor: pointer;
+    }
+
+    /* Step 2 Discriminant Tracker */
+    .disc-checklist {
+      padding: 12px 14px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .disc-checklist.show { display: flex; }
+
+    .disc-check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: var(--slc-radius-sm);
+      border: 1.5px solid var(--slc-line);
+      background: var(--slc-cream);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .disc-check-item.done {
+      background: var(--slc-green-bg);
+      border-color: var(--slc-green);
+      color: var(--slc-green);
+    }
+
+    /* =========================================================================
+       6. MISSION CHECK & OBSERVATION NOTEBOOK (BELOW SIMULATOR)
+       ========================================================================= */
+    .mission-check-card {
+      margin-top: 16px;
+      overflow: hidden;
+    }
+
+    .mc-header {
+      background: var(--slc-ink);
+      color: var(--slc-white);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid var(--slc-yellow);
+    }
+
+    .mc-body {
+      padding: 16px;
+    }
+
+    .obs-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .goal-summary-box {
+      background: var(--slc-cream);
+      border: 1px solid var(--slc-line);
+      border-radius: var(--slc-radius-sm);
+      padding: 13px 14px;
+    }
+
+    .obs-textarea {
+      width: 100%;
+      min-height: 78px;
+      padding: 10px 12px;
+      border-radius: var(--slc-radius-sm);
+      border: 1.5px solid var(--slc-mist);
+      font-family: var(--slc-font-body);
+      font-size: 13.5px;
+      color: var(--slc-ink);
+      background: var(--slc-white);
+      resize: vertical;
+      margin: 7px 0 9px;
+    }
+    .obs-textarea:focus { outline: none; border-color: var(--slc-ink); background: #FFFDF7; }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--slc-yellow);
+      color: var(--slc-ink);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 17px;
+      border-radius: var(--slc-radius-sm);
+      border: 1.5px solid var(--slc-ink);
+      box-shadow: 0 3px 0 var(--slc-ink);
+      transition: transform 0.12s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--slc-yellow-hover); transform: translateY(-1px); }
+    .btn-primary:disabled {
+      background: #E2E8F0;
+      color: #94A3B8;
+      border-color: #CBD5E1;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-dark {
+      background: var(--slc-ink);
+      color: var(--slc-white);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 8px 14px;
+      border-radius: var(--slc-radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-dark:hover { background: var(--slc-navy); }
+
+    /* Step 3 Spot the Flaw Panel */
+    .flaw-card { display: none; overflow: hidden; }
+    .flaw-card.show { display: block; }
+
+    .flaw-head {
+      background: var(--slc-ink);
+      color: var(--slc-white);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--slc-red);
+    }
+
+    .flaw-tabs { display: flex; gap: 6px; padding: 11px 14px 0; }
+    .flaw-tab {
+      flex: 1;
+      font-family: var(--slc-font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px;
+      border-radius: 6px;
+      border: 1.5px solid var(--slc-mist);
+      background: var(--slc-cream);
+      color: var(--slc-slate);
+    }
+    .flaw-tab.active { background: var(--slc-ink); color: var(--slc-yellow); border-color: var(--slc-ink); }
+    .flaw-tab.solved { border-color: var(--slc-green); color: var(--slc-green); background: var(--slc-green-bg); }
+    .flaw-tab.active.solved { background: var(--slc-green); color: var(--slc-white); }
+
+    .flaw-claim {
+      background: var(--slc-red-bg);
+      border: 1px solid var(--slc-red-border);
+      border-left: 4px solid var(--slc-red);
+      border-radius: 0 6px 6px 0;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .opt-list { display: grid; gap: 7px; }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: var(--slc-radius-sm);
+      border: 1.5px solid var(--slc-mist);
+      background: var(--slc-white);
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover { border-color: var(--slc-ink); background: var(--slc-sunlight); }
+    .opt-btn.correct { border-color: var(--slc-green); background: var(--slc-green-bg); font-weight: 700; }
+    .opt-btn.wrong { border-color: var(--slc-red); background: var(--slc-red-bg); }
+
+    .opt-letter {
+      font-family: var(--slc-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--slc-ink);
+      color: var(--slc-yellow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      display: none;
+    }
+    .feedback-box.ok { display: block; background: var(--slc-green-bg); border: 1px solid var(--slc-green-border); border-left: 4px solid var(--slc-green); }
+    .feedback-box.err { display: block; background: var(--slc-red-bg); border: 1px solid var(--slc-red-border); border-left: 4px solid var(--slc-red); }
+
+    /* =========================================================================
+       7. STEP 5 UNLOCKED BLACK HOLE MASTERY SNAPSHOT & TUTOR EXPORT
+       ========================================================================= */
+    .mastery-trophy-section {
+      margin-top: 18px;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .mastery-trophy-section.show { display: block; }
+
+    .trophy-banner {
+      background: linear-gradient(135deg, #07111F 0%, #0D1C30 55%, #1E3A5F 100%);
+      color: var(--slc-white);
+      border-radius: var(--slc-radius-lg);
+      border: 2px solid var(--slc-yellow);
+      padding: 20px 22px;
+      box-shadow: 0 16px 38px rgba(7, 17, 31, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .trophy-stars-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .trophy-star-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(247, 195, 52, 0.4);
+      border-radius: var(--slc-radius-sm);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .submit-bar {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--slc-radius-md);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .student-name-input {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1.5px solid var(--slc-yellow);
+      background: #07111F;
+      color: var(--slc-white);
+      font-family: var(--slc-font-body);
+      font-size: 13px;
+      min-width: 210px;
+    }
+    .student-name-input:focus { outline: none; box-shadow: 0 0 0 2px rgba(247, 195, 52, 0.35); }
+
+    .recall-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .formula-card {
+      background: var(--slc-white);
+      border: 1px solid var(--slc-line);
+      border-top: 4px solid var(--slc-ink);
+      border-radius: var(--slc-radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .formula-pill {
+      font-family: var(--slc-font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      background: var(--slc-sunlight);
+      border-left: 4px solid var(--slc-yellow);
+      color: var(--slc-ink);
+      padding: 7px 10px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .slc-footer {
+      border-top: 1px solid var(--slc-line);
+      background: var(--slc-white);
+      padding: 11px 20px;
+      font-size: 12px;
+      color: var(--slc-slate);
+    }
+    .slc-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1000px) {
+      .console-grid, .obs-grid, .recall-grid { grid-template-columns: 1fr; }
+      .ladder-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .trophy-stars-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .slc-title { font-size: 17px; }
+      .ladder-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .canvas-wrap { min-height: 290px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. DARK AUTHORITY COSMIC HEADER
+       ========================================================================= -->
+  <header class="slc-header">
+    <div class="slc-header-inner">
+      <div class="slc-brand">
+        <img id="slcHeaderLogo" class="slc-logo" alt="Socratic Learning Centre Official Emblem" />
+        <div>
+          <div class="slc-eyebrow">SOCRATIC LEARNING CENTRE // COSMIC MASTERY MISSION CONSOLE</div>
+          <h1 class="slc-title">CHAPTER 2: QUADRATIC FUNCTIONS — MASTERY LAB</h1>
+        </div>
+      </div>
+      <div class="header-badges">
+        <div class="star-wallet" id="starWalletBadge">★ 0 / 5 MASTERY STARS</div>
+        <span class="slc-pill-subject">SPM KSSM • ADDMATH F4</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. 5-STEP COSMIC MASTERY LADDER (STRICT SEQUENTIAL LOCKING)
+       ========================================================================= -->
+  <nav class="ladder-wrap" aria-label="5-Step Mastery Stars Progression">
+    <div class="ladder-inner">
+      <button type="button" class="step-btn active" id="navStep1" data-step="1">
+        <div class="step-emblem" id="embNav1"></div>
+        <div class="step-meta">
+          <span class="step-num">STEP 1 • ★</span>
+          <span class="step-tier">Protostar</span>
+        </div>
+        <span class="step-state-icon" id="iconStep1">●</span>
+      </button>
+
+      <button type="button" class="step-btn locked" id="navStep2" data-step="2">
+        <div class="step-emblem" id="embNav2"></div>
+        <div class="step-meta">
+          <span class="step-num">STEP 2 • ★★</span>
+          <span class="step-tier">White Dwarf</span>
+        </div>
+        <span class="step-state-icon" id="iconStep2">🔒</span>
+      </button>
+
+      <button type="button" class="step-btn locked" id="navStep3" data-step="3">
+        <div class="step-emblem" id="embNav3"></div>
+        <div class="step-meta">
+          <span class="step-num">STEP 3 • ★★★</span>
+          <span class="step-tier">Supernova</span>
+        </div>
+        <span class="step-state-icon" id="iconStep3">🔒</span>
+      </button>
+
+      <button type="button" class="step-btn locked" id="navStep4" data-step="4">
+        <div class="step-emblem" id="embNav4"></div>
+        <div class="step-meta">
+          <span class="step-num">STEP 4 • ★★★★</span>
+          <span class="step-tier">Neutron Star</span>
+        </div>
+        <span class="step-state-icon" id="iconStep4">🔒</span>
+      </button>
+
+      <button type="button" class="step-btn locked" id="navStep5" data-step="5">
+        <div class="step-emblem" id="embNav5"></div>
+        <div class="step-meta">
+          <span class="step-num">STEP 5 • ★★★★★</span>
+          <span class="step-tier">Black Hole</span>
+        </div>
+        <span class="step-state-icon" id="iconStep5">🔒</span>
+      </button>
+    </div>
+    <div class="lock-toast" id="lockToast"></div>
+  </nav>
+
+  <!-- =========================================================================
+       2B. STUDENT IDENTITY & LIVE GOOGLE SHEETS AUTO-SYNC BAR
+       ========================================================================= -->
+  <section class="student-sync-bar" aria-label="Student Identity and Sheet Sync">
+    <div class="student-sync-inner">
+      <div class="sync-identity-group">
+        <label for="topStudentName" class="sync-field-lbl">Student Name *</label>
+        <input type="text" id="topStudentName" class="sync-input" placeholder="e.g. Aina Sofea" autocomplete="name" />
+        <label for="topClassGroup" class="sync-field-lbl">Class / Batch</label>
+        <input type="text" id="topClassGroup" class="sync-input" style="min-width: 135px;" placeholder="e.g. F4 Addmath A" />
+      </div>
+      <div class="sync-actions-group">
+        <span class="sync-status-pill" id="syncStatusPill">💾 Local Auto-Save Ready</span>
+        <button type="button" class="sync-mini-btn" id="manualSyncBtn" title="Send current progress to Tutor Google Sheet now">☁️ Sync to Tutor Sheet</button>
+        <button type="button" class="sync-mini-btn secondary" id="downloadCsvBtn" title="Download Excel-ready CSV backup">⬇ Excel (.csv)</button>
+        <button type="button" class="sync-mini-btn secondary" id="resetSessionBtn" title="Clear local progress for a new attempt">↺ Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. MAIN COSMIC WORKSPACE
+       ========================================================================= -->
+  <main class="main-wrap">
+
+    <!-- TOP ACTIVE MISSION BRIEFING BANNER (ALWAYS TELLS STUDENTS EXACTLY WHAT TO DO) -->
+    <div class="mission-banner" id="missionBanner">
+      <div class="mission-left">
+        <div class="mission-hero-emblem" id="bannerHeroEmblem"></div>
+        <div>
+          <div class="mission-tags-row">
+            <span class="bloom-tag" id="bannerBloomTag">STEP 1 • PROTOSTAR (UNDERSTAND)</span>
+            <span class="goal-live-pill" id="bannerGoalPill">GOAL: SET a = −1 AND VERTEX (2, 4)</span>
+          </div>
+          <p class="mission-instruction" id="bannerInstruction">
+            Drag the glowing yellow vertex <strong>V(h, k)</strong> on the graph to <strong>(2, 4)</strong> and slide <strong>a</strong> to <strong>−1</strong>. Then scroll down to record your observation!
+          </p>
+        </div>
+      </div>
+      <button type="button" class="scroll-action-btn" id="bannerScrollBtn">↓ Scroll to Mission Check</button>
+    </div>
+
+    <!-- SPLIT INTERACTIVE CONSOLE -->
+    <div class="console-grid" id="consoleTopAnchor">
+
+      <!-- LEFT: INTERACTIVE CARTESIAN & BRIDGE VIEWPORT -->
+      <div class="viewport-card">
+        <div class="viewport-topbar">
+          <span class="eq-live-banner" id="topEqReadout">f(x) = (x + 1)² − 4</span>
+          <span class="drag-hint-pill" id="dragHintPill">✋ Drag yellow vertex V directly on graph</span>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <img id="slcWatermarkImg" class="canvas-watermark" alt="" aria-hidden="true" />
+          <canvas id="quadCanvas"></canvas>
+        </div>
+
+        <!-- Step 4 Inequality Sign Bar (Appears in Step 4) -->
+        <div class="ineq-bar" id="ineqBar">
+          <span style="font-family: var(--slc-font-mono); font-size: 11.5px; font-weight: 700; color: var(--slc-yellow);">SHADE INEQUALITY:</span>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" class="ineq-op-btn active" data-op="gte">f(x) ≥ 0</button>
+            <button type="button" class="ineq-op-btn" data-op="lte">f(x) ≤ 0</button>
+            <button type="button" class="ineq-op-btn" data-op="gt">f(x) &gt; 0</button>
+            <button type="button" class="ineq-op-btn" data-op="lt">f(x) &lt; 0</button>
+          </div>
+        </div>
+
+        <div class="viewport-bottombar">
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" class="console-chip-btn active" id="togAxis">Axis x = h</button>
+            <button type="button" class="console-chip-btn active" id="togRoots">Roots &amp; y-int</button>
+          </div>
+          <button type="button" class="console-chip-btn" id="resetMissionCurveBtn">↺ Reset Mission Curve</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: LIVE TELEMETRY + 3 CLEAN SLIDERS + STEP-3 FLAW PANEL -->
+      <div class="side-stack">
+
+        <!-- Live Dual-Equation & Discriminant Telemetry -->
+        <div class="dark-telemetry-card">
+          <div class="eq-dual-box">
+            <div class="eq-row">
+              <span class="eq-tag">Vertex Form</span>
+              <span class="eq-formula" id="teleVertexEq">f(x) = (x + 1)² − 4</span>
+            </div>
+            <div class="eq-row">
+              <span class="eq-tag">General Form</span>
+              <span class="eq-formula" id="teleGeneralEq" style="color: #E2E8F0;">f(x) = x² + 2x − 3</span>
+            </div>
+          </div>
+
+          <div class="tele-grid">
+            <div class="tele-item">
+              <div class="tele-lbl" id="teleTurnLbl" style="text-transform: none;">MIN POINT V(h, k)</div>
+              <div class="tele-num" id="teleVertexVal">(−1, −4)</div>
+            </div>
+            <div class="tele-item">
+              <div class="tele-lbl">Axis of Symmetry</div>
+              <div class="tele-num" id="teleAxisVal">x = −1</div>
+            </div>
+            <div class="tele-item">
+              <div class="tele-lbl">DISCRIMINANT <span style="text-transform: none;">b² − 4ac</span></div>
+              <div class="tele-num" id="teleDiscVal" style="color: var(--slc-green-bright);">+16 (2 Real)</div>
+            </div>
+            <div class="tele-item">
+              <div class="tele-lbl"><span style="text-transform: none;">x</span>-ROOTS / <span style="text-transform: none;">y</span>-INT</div>
+              <div class="tele-num" id="teleRootsVal" style="font-size: 12.5px;">x = −3, 1 | c = −3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Clean Sliders -->
+        <div class="slc-card sliders-card" id="slidersCard">
+          <div class="section-eyebrow">
+            <span>QUADRATIC CONTROLS</span>
+            <span style="font-size: 11px; color: var(--slc-slate); text-transform: none;">f(x) = a(x − h)² + k</span>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <div>
+                <span class="slider-lbl">Shape &amp; Concavity, <em>a</em></span>
+                <span class="slider-sub" id="aShapeHint">(a &gt; 0 • Smile / Min)</span>
+              </div>
+              <span class="slider-pill" id="lblA">1</span>
+            </div>
+            <input type="range" id="slA" min="-2" max="2" step="0.25" value="1" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <div>
+                <span class="slider-lbl">Horizontal Shift, <em>h</em></span>
+                <span class="slider-sub">(Axis x = h)</span>
+              </div>
+              <span class="slider-pill" id="lblH">−1</span>
+            </div>
+            <input type="range" id="slH" min="-5" max="5" step="0.5" value="-1" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <div>
+                <span class="slider-lbl">Vertical Shift, <em>k</em></span>
+                <span class="slider-sub">(Min / Max value)</span>
+              </div>
+              <span class="slider-pill" id="lblK">−4</span>
+            </div>
+            <input type="range" id="slK" min="-5" max="5" step="0.5" value="-4" />
+          </div>
+        </div>
+
+        <!-- Step 2 Live 3-Root-Types Discovery Tracker -->
+        <div class="slc-card disc-checklist" id="step2DiscChecklist">
+          <div class="section-eyebrow" style="margin-bottom: 2px;">
+            <span>STEP 2 ROOT TARGETS</span>
+            <span id="discTargetsCount">0 / 3 HIT</span>
+          </div>
+          <div class="disc-check-item" id="discItemPos">
+            <span>1. Two Distinct Real Roots (b² − 4ac &gt; 0)</span>
+            <span id="discIconPos">○</span>
+          </div>
+          <div class="disc-check-item" id="discItemZero">
+            <span>2. Two Equal Roots / Tangent (b² − 4ac = 0)</span>
+            <span id="discIconZero">○</span>
+          </div>
+          <div class="disc-check-item" id="discItemNeg">
+            <span>3. No Real Roots / Floating (b² − 4ac &lt; 0)</span>
+            <span id="discIconNeg">○</span>
+          </div>
+        </div>
+
+        <!-- Step 3 Spot the Flaw Interactive Diagnostic Card -->
+        <div class="slc-card flaw-card" id="step3FlawCard">
+          <div class="flaw-head">
+            <span style="font-family: var(--slc-font-mono); font-size: 11px; font-weight: 700; background: var(--slc-red); padding: 3px 8px; border-radius: 4px;">STEP 3 // SPOT THE FLAW</span>
+            <span style="font-family: var(--slc-font-mono); font-size: 11.5px; color: var(--slc-yellow);" id="flawProgressLbl">0 / 3 SOLVED</span>
+          </div>
+
+          <div class="flaw-tabs">
+            <button type="button" class="flaw-tab active" data-case="0">CASE 1</button>
+            <button type="button" class="flaw-tab" data-case="1">CASE 2</button>
+            <button type="button" class="flaw-tab" data-case="2">CASE 3</button>
+          </div>
+
+          <div style="padding: 13px 14px;">
+            <div class="flaw-claim" id="flawClaimBox"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+              <span style="font-size: 12px; font-weight: 700; color: var(--slc-navy);">Check on the live graph:</span>
+              <button type="button" class="btn-dark" id="loadFlawBtn">↑ Show Curve on Graph</button>
+            </div>
+            <div class="opt-list" id="flawOptList"></div>
+            <div class="feedback-box" id="flawFeedbackBox"></div>
+
+            <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+              <button type="button" class="btn-primary" id="unlockStep4Btn" disabled>
+                Unlock Step 4 (★★★★ Neutron Star) →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         BELOW-THE-FOLD MISSION CHECK CARD (STEPS 1, 2, 4 & 5)
+         ======================================================================= -->
+    <section class="slc-card mission-check-card" id="missionCheckSection">
+      <div class="mc-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-family: var(--slc-font-mono); font-size: 11px; font-weight: 700; background: var(--slc-yellow); color: var(--slc-ink); padding: 2px 8px; border-radius: 4px;" id="mcStepBadge">STEP 1 CHECK</span>
+          <strong style="font-size: 14px;" id="mcTitle">Record Your Observation to Earn ★ Protostar</strong>
+        </div>
+        <span style="font-family: var(--slc-font-mono); font-size: 11.5px; color: var(--slc-yellow);" id="mcSimStatus">Graph Goal: Pending...</span>
+      </div>
+
+      <!-- Standard Observation Layout (Used in Step 1, Step 2, Step 4) -->
+      <div class="mc-body" id="mcObsBody">
+        <div class="obs-grid">
+          <div class="goal-summary-box">
+            <div class="section-eyebrow" style="margin-bottom: 6px;">MISSION CHECKLIST</div>
+            <p style="font-size: 13px; color: var(--slc-slate); margin-bottom: 10px;" id="mcChecklistText"></p>
+            <button type="button" class="btn-dark" id="jumpBackToGraphBtn">↑ Jump Back to Graph</button>
+          </div>
+
+          <div>
+            <label for="stepObsInput" style="font-size: 13px; font-weight: 700; color: var(--slc-ink); display: block;" id="mcObsQuestion"></label>
+            <textarea id="stepObsInput" class="obs-textarea" placeholder="Write your observation here..."></textarea>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <span id="mcSaveHint" style="font-size: 12px; color: var(--slc-slate);">Complete the graph goal above &amp; write your observation.</span>
+              <button type="button" class="btn-primary" id="saveAndUnlockBtn">Save &amp; Unlock Next Step →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 HOTS Bridge Boat-Clearance Finale Layout -->
+      <div class="mc-body" id="mcBridgeBody" style="display: none;">
+        <div class="obs-grid">
+          <div class="goal-summary-box">
+            <div class="section-eyebrow" style="margin-bottom: 6px;">STEP 5 • GOLDEN ARCH BRIDGE BRIEF</div>
+            <p style="font-size: 13px; color: var(--slc-ink); margin-bottom: 8px;">
+              <strong>1. Align the Arch on the Graph:</strong> Match both river piers at <strong>(−4, 0)</strong> and <strong>(4, 0)</strong> and the crown peak at <strong>(0, 4)</strong> (1 unit = 10 m).
+            </p>
+            <p style="font-size: 12.5px; color: var(--slc-slate); margin-bottom: 10px;" id="bridgeAlignStatus">
+              Arch alignment: Move vertex to (0, 4) and adjust <em>a</em> until the curve hits (−4, 0) &amp; (4, 0)!
+            </p>
+            <button type="button" class="btn-dark" id="jumpToBridgeBtn">↑ Jump to Bridge Viewport</button>
+          </div>
+
+          <div>
+            <div style="font-size: 13.5px; font-weight: 700; color: var(--slc-ink); margin-bottom: 8px;">
+              2. HOTS Clearance Check: A river tour boat passes at <em>x</em> = 2 (20 m right of centre). Once your bridge arch is aligned, what is the vertical arch height above water at <em>x</em> = 2?
+            </div>
+            <div class="opt-list" id="bridgeQuizOpts">
+              <button type="button" class="opt-btn" data-ans="20"><span class="opt-letter">A</span>20 m (y = 2.0 units)</button>
+              <button type="button" class="opt-btn" data-ans="30"><span class="opt-letter">B</span>30 m (y = 3.0 units)</button>
+              <button type="button" class="opt-btn" data-ans="35"><span class="opt-letter">C</span>35 m (y = 3.5 units)</button>
+              <button type="button" class="opt-btn" data-ans="40"><span class="opt-letter">D</span>40 m (y = 4.0 units)</button>
+            </div>
+            <div class="feedback-box" id="bridgeQuizFeedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         STEP 5 REWARD: 5-STAR BLACK HOLE MASTERY CARD & TUTOR SUBMISSION
+         ======================================================================= -->
+    <section class="mastery-trophy-section" id="masteryTrophySection">
+      <div class="trophy-banner">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <div class="slc-eyebrow">★★★★★ ALL 5 COSMIC MASTERY TIERS UNLOCKED</div>
+            <h2 style="font-family: var(--slc-font-display); font-size: 26px; margin-top: 2px;">BLACK HOLE MASTERY ACHIEVED — QUADRATIC FUNCTIONS</h2>
+          </div>
+          <span class="slc-pill-subject">BLOOM'S 5/5 VERIFIED ✓</span>
+        </div>
+
+        <div class="trophy-stars-row" id="trophyStarsRow"></div>
+
+        <!-- Direct Tutor Sharing (WhatsApp 011-21081725 + Copy for Google Meet Chat!) -->
+        <div class="submit-bar">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <label for="studentNameInput" style="font-family: var(--slc-font-mono); font-size: 11.5px; font-weight: 700; color: var(--slc-yellow);">STUDENT NAME:</label>
+            <input type="text" id="studentNameInput" class="student-name-input" placeholder="Enter your name..." />
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="console-chip-btn" id="syncFinalBtn" style="padding: 9px 14px; background: rgba(74, 222, 128, 0.16); border-color: #4ADE80; color: #86EFAC;">☁️ Sync to Tutor Sheet</button>
+            <button type="button" class="console-chip-btn" id="downloadCsvFinalBtn" style="padding: 9px 14px; background: rgba(255,255,255,0.12);">⬇ Download Excel (.csv)</button>
+            <button type="button" class="console-chip-btn" id="copyReportBtn" style="padding: 9px 14px; background: rgba(255,255,255,0.12);">📋 Copy for Google Meet</button>
+            <button type="button" class="btn-primary" id="whatsappReportBtn">📲 WhatsApp Tutor</button>
+          </div>
+        </div>
+        <div id="exportConfirmMsg" style="font-family: var(--slc-font-mono); font-size: 11.5px; color: var(--slc-green-bright); margin-top: 8px; display: none;"></div>
+      </div>
+
+      <!-- Unlocked Chapter 2 Quick Recall Blueprint -->
+      <div class="recall-grid">
+        <div class="formula-card">
+          <span style="font-family: var(--slc-font-mono); font-size: 11px; font-weight: 700; background: var(--slc-ink); color: var(--slc-yellow); padding: 2px 8px; border-radius: 4px; width: fit-content;">2.1 EQUATIONS &amp; INEQUALITIES</span>
+          <div class="formula-pill">x² − (SOR)x + (POR) = 0</div>
+          <p style="font-size: 12.5px; color: var(--slc-slate);">
+            Sum of Roots = −b/a, Product of Roots = c/a. Always sketch the parabola sign diagram (check <strong>a &gt; 0</strong> vs <strong>a &lt; 0</strong>) before writing inequality ranges!
+          </p>
+        </div>
+
+        <div class="formula-card">
+          <span style="font-family: var(--slc-font-mono); font-size: 11px; font-weight: 700; background: var(--slc-ink); color: var(--slc-yellow); padding: 2px 8px; border-radius: 4px; width: fit-content;">2.2 DISCRIMINANT (Δ = b² − 4ac)</span>
+          <div class="formula-pill">Δ &gt; 0 (2) &nbsp;|&nbsp; Δ = 0 (1) &nbsp;|&nbsp; Δ &lt; 0 (0)</div>
+          <p style="font-size: 12.5px; color: var(--slc-slate);">
+            <strong>Δ &gt; 0:</strong> 2 distinct real roots (cuts x-axis twice).<br/>
+            <strong>Δ = 0:</strong> 2 equal roots (tangent to x-axis).<br/>
+            <strong>Δ &lt; 0:</strong> No real roots (always above or below).
+          </p>
+        </div>
+
+        <div class="formula-card">
+          <span style="font-family: var(--slc-font-mono); font-size: 11px; font-weight: 700; background: var(--slc-ink); color: var(--slc-yellow); padding: 2px 8px; border-radius: 4px; width: fit-content;">2.3 VERTEX FORM</span>
+          <div class="formula-pill">f(x) = a(x − h)² + k</div>
+          <p style="font-size: 12.5px; color: var(--slc-slate);">
+            Turning point at <strong>(h, k)</strong>, axis of symmetry <strong>x = h</strong>. Watch the bracket sign flip: <strong>(x + 3)²</strong> means <strong>h = −3</strong>! Remember <strong>a ≠ 0</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="slc-footer">
+    <div class="slc-footer-inner">
+      <span><strong>© Socratic Learning Centre (SLC)</strong> — <em>Learning by Questioning!</em></span>
+      <span style="font-family: var(--slc-font-mono); font-size: 11.5px;">SPM KSSM Additional Mathematics F4 • WhatsApp 011-21081725</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 0. EMBEDDED OFFICIAL SLC ASSETS (LOGO + HIGH-RES PARABOLIC ARCH BRIDGE)
+    // =========================================================================
+    const SLC_LOGO_URI = "data:image/webp;base64,UklGRnYbAABXRUJQVlA4WAoAAAAQAAAAbwAAbwAAQUxQSM4FAAABoIVtkyHJ+iNisMe2bdu2bdu2bdu2bdu2fVbD5VRG/BfTPajOuo+ICUDpRVStvqog56JmqoK+i5qpSo7EDL1bJ59j6bU3337nXXbebtPVF59lkmb0NpO8iAqAiWZd7bCrH3z92/9GF8ndU0/XX1+8dM/Fey09YysAUcmFqAKYed3jn/2+nQMaQ796cL9VpgJgmgMxAabe4rKPu0kyipQ8+uopFSQZI149Y7VJAdVGEwWaljjtzW4yPKUIDmR4cic57OmD5wBUG0qB1jVv/JNk8uDghieSX5+9JCDaMKpoXvfeNtI9WMbwIP+8bHHApCHEgGVuHUm6s7ThQf569lyANYAKZjjxDzIFy+0F+emuE0GlbAqs/xqZnOX3xLH3LgpoqaQJ05zdzgg2ppO/7NUCK5EoFn+WTGzYSBxzzfQwKYsCm31PdzZyCr68JFTKoWg5ZDiLYGNHwW83hEgZFBOfNYaJjZ/4124qMniKya/oYWIOE0cebKKDpZjsag9nHhM7DlaVwRFMfKm7M5eJbfuIDopI8+k94cync9j2UBkExYGj6cyp8481YANn2LQ9nHkt+PW8sIFSLPotE3Ob+NjUIgMjmPwxOrMbns4SHRhtOpUe+WFE15bQgVCs9V8Ec+z8aFZo/0SmfoWJeS54han0S3Gse2TKo219WH8Ui/xCZ66dz0wl0p/my+nMd4zfE9o3xUr/R2TM+f4Mon0RGXIzgzn34iCo9MGwwlB61hI/mBp9EJEr6cx7jN8DVk8x309MmUt8YmKROoZjIjHzwa51YLVEJnuenjsGLzKtZVi7g5E95+ezQ2ooTmXkLzhqc1gvwXRv05n/xBsMAkCx0lBGJXw4NbTGIR6sQOfI1WCAoPk+piqIxON6Kab5qBpY8Dapscz/9Epwvj0VBIY9PKIihi4NheFsFqzEYLElDCa3MFVE8GCYyARPVwWdZ8MU031Ir4zbFIr5f62Q5yaGYbmRjMr4cFoY1hxbIV/NCsMG4yvku7lh2KSnQn6YH4bNquSnBWDYeHyF/DAvDOtXyXdzwbD66Ar5YmYYlhpKr4x3p4Ji7h8r5IkJIJjqnQq5HgJtfoSpGsJ5CgyGaysjYp8aJ7OoCI7fqMa2PVEVfywMg2LBP+iVkPjiJBAoJn+TqRIKXgMDBHYjvQrC/cBeUOw6nlEBzr+XqLPEX/QKSHx9UigAwSRPVoLHOSICAIZDg5G9YNsaMPRWLPtPBTjfnA5aQ7TlXqbcBXkcFLUNu43z3Hn8s1QfFNN/xJS5xFuaVepAcVJEZC2iayMY+jLfT/SsJT49AbQPUDudkbOI7s1h6BPm/46eMefjk4j0CYZjPGMRbRtC0XeRGd5lypbzxiGK/iq2Gx2RqcSfF0X/RFpvYcpTpJ5Doei/YsGv6VlKfHwSGQgodhoTkaHgL0tBMaBqF0WK7Hh07grFAMm0z7PITTgvalEZIBgW+YaemYJPTA7FgCvW/pOeFec7c0ExiIrthjJlJPHTZaAYVJV92piyUfC71aAYLDu4nSkPkfjDOjAZJIjoPv/TcxDOL9eCCQZdBNv+xiIazp1vLQcVlFAUa31C9wbzxMfmhQlKKYoFniC9kSJx3GXTwFBawxTndtKjYSL46z5NUJRYoVt+TKZoiEiMp5aFKEotgtmvaKenKF0k8tejJ4MKSi5NaN74ZWd4lCqc7L5zKcDQgApMdeAnJD1KE072PLtlK1TQkKLALEd+XJApogThiex+aYfJAUXDigEz7/diNxkpxaB4SkH+f9+WUwAqaGRVYIpNr/6uIJmSR/QvIrxwkmPeP3vlCQATNLoqgPl2uPWrDtYMd/fo7e4erDn0w0s2ngGACXIoCqBpxnXOeOCjNmf/079v3nnMstMAEBVkU00AtEy/yi7HXvbg61/+9Puff/7x2w+fvXz3BYdvu9SUBkBMkVdRU0XvlilnmXeRxZdYfOG5Z5zM0FtNVZBlNTNF39XMBKUGVlA4IIIVAADwRQCdASpwAHAAPlUei0UjoaEcba4sOAVEtgBcx6FBE+g82OyP4D+seaHsN6S80Tm3zt/7T1H/pX2A/1f6WfmD/ab9s/eF/zf7d+7H+u+oN/Vf8h613/Q9jP9ofYU/ar01v29+Dr+wf8v9pPgL/ZX/89YBwJvnp8AfsPgz4a/Uf7P+2fqn5H+oL/C9DP5H9xfyP99/cz2P7xfi3qBfkf80/0n9m/cj0M9htYv/n/3f2AvZX6V/uf8J4tX9r/YfUP68f8P3AP5j/Rf8t+Znw9/lv+B4ov3f/a/733AP5X/X/+J/kvzG+mX+c/7X+i/MH2p/n/+B/6/+X+Ab+Wf1L/af3T95P8b/+P/R933//9xP7Xeyj+vzu3HJeC30OyQB+vdvTnk9topfPYdskh/9nAagxo7w2JroApl0NhYS9Zbscl6KpQ+QbXZSe/2DbLN2Wqt5BSfNTvwHzu2b+MxOXFy8ktzw/ANeBx+OH7stnEhbEvSaNMzLO0gVTSxPuZFRRS/YO+qUf3KGR//iQYl3hf/7izTTFuz3Hz42Rv6Z3Tu9mxW+sF6+eaZNV1caHGT9EU4RaGKbzCElUTrh0HE+/25SNtYVIwMi7ziXxd+nL5XzkG7eFz7rZhO67pF9KVktkbUEed05O8Kyns2HmHZFYs2fjs1EttkL9Nb4YWqgUwrR1wh8B9NzaAZVutAJ89E1tAsDoFa21MjB36V4R/EiIRRQOghoiOKY5E1XKbXpe/7fATWyvNQom+kAAP7+0BwWP9FBoA2EWT//E0wzYxX/KF1WZvWLvqQp+Y6kfV5NR8XKPIumR/YWgs3wb8ipsYGBisUVR8A3p2BW4dzVQcOD4JUPlIaEPkcPye2P6AEXhCXLsI+71Hux37j6gm6TemhxR8ac5BW/FxWVWA5EWpPov3AznobILBO3FlhMrIh1S52GxVp1iwl1VgQysdz1/acA5ccyNANt2Gs8C886weV5nAtkn1gmqiI3xpM+XsdvbyHiWB6xsNHAwExTMDtaIZkqn5u9GOy/PJNtR2dkhnrk4U2jhFDO6MHPxZtY5QmkwJnHo6nnaufzgQ0MgcoemRkG6yVsYlMPjr1VYifKKUi0tO4jGXbSj9uyNNzPSbzpz01Kfp5J149z2650sSz2gb5A+0EqBoY/7AW34usOeWv3r1g+C9ZALR11wl2UGgviKxt+jEukJIjcl2PDnuW8cYI6/XvxSPe+oGmcoSfCS/vNx9t7C2lNQKG5kE3pRMOX9sD6pjjorRHYwloC/RsZjOUVKQreP9zHpUItZSW0ZmT99hqrsqKeaQSp3BxMzaFTrKRZ5UTY+SlzkQ+zgGZY9UxpyZ5L32aKp1vFWf1AwPW1Hmvo0gG3aG3TTJH7GwfJBx5RKl7p3rx25RKQXLEvbxRUJgsDA/z14fIazRndesNTa3RCQ/4wYH6kIwabfQDxDVTJg5z/QzBZezKNmvv9hmgNsKgfXn/DQk/a67StOZn0d1YXDf+7eoDjiMIaTo3xAuzXyHauSFnO26MjVJqSMDIVc4F6PqEqbF285QbtC/qPFDVIe36DHCsQu+WIXC0f5p9/J1yrr8KjUqSF2S6nAKxd8iYW1YsM9qT/45QBpjZb/laV0W5j9xDw7s+P4HcfmOHU4NY5Obf4Y3jH+K3L6Tg1Jcn/tndCdVpq04QojM4gR3c5DGWf3HI/7K+S1d2t9ylm5PdybnKOi/wxAbkSTQvm9dDN9ZDFPD9P4TlQ10Efiz9LLXwMfGzaSe/rXTb/vmBXlwZt5tlTfsjZrPBGE4P0OIq5Nelgx/faTMZ/63zEL+bk3+OYGMZPHUH0SO+KW6dEmBmHgiS8ZcD2sv4vDa/7VFNYTNKgNnzaQpV7wEFwfg/J8lc0PwaYkHjSdISfh5izX7QBKWYW+ZymV0XgqWkJAROS4/iTsUfwWgOoX8L+fff+VZaaJans8gAGfv5rQcyMLKfBpABV+BJFonHfwhUZKGLBd9MhgWz+/5Ir0xqvpZ1ZZYYubtg12iBEMJYF2EIelyOv9g95abbgEGOkZeQsoCsOrkF1GziDQ0Squ+CMdfJZvISEWEhP056HIi5FAP683H172MRzIjt1860mWtIohAboFc+CgrM5V5w4ntcXm1KwkkVY8865RZTXFwpDTB1Oo/1WGLRcXi4XDt1vDbMVZEawoJacQDzP40IChc5uRhBXP7cg/YVQwzKglMUM8hwiHVxmHZTvHRDeJXZHW2z/hgzUuZNS9pWxKpTORnPxWgLOPfqx6AnGOV39PC5Y2G3f0kzYIewylWmq55XqPtgFp9l1ks5DTQsQWLI3eTLteVZoYPmULK5Di0JokNS9x6aFvmG4aksEYzUh/1zYNRKN1OLaKxY8WBs7fNuNnUgJdhtdT/Qq93L4EafCVJRltD0L4MfIlv9gpPPW1/H9JolPIoZ5/fJMUUQ3ZAqQ3X+fuwBLo4OMaeyX9G8WoHm7GmOnByLAsld9aTK94wtvozTH8Z8IZYuBQ7SmFlwrQgqZpdGf5oNEpf7Jx/iRMxTBR37HS/4mjXtxzXaiYnt4sm6YfQfS4AJ0a3VWhSq7x1vArM76ye8CABKsLd7yzPrOvvngsxmgupZYKUI0T1wmFMW/JApGjQ+Wm/31hLcyWJHaq/q9uxOD3f/N6Fkk3XYfKVuIWqF19AUEuGcttMvpCB8upxuFnpZ9lTS5fk2RQyJYroC/cem2ShcK8Ip8ptJWZC53eUgdZn4rAyxwJ/8Qj3TFTZZj8M8opBPHXxbATET23mxGeyRR+Bz1VM/9elCyUpu7qGfiotr4sQIPG0LlbJ9Ndfh0HwWUbpq5ndUoFWGWklYP5pstwSUnBcG/GKPtqEZpjUS+II/swFOVkvXRFhsaf0vIbGfTH567J7nssgDv+/oHk+ghUe16O7/XYZq9f2KcePa9JhytgnOH/CCfwOixL4J8rOr6wnoi0cMiaz8owp3ewhL9qgmjpTiIGZxZpy3L94/wMQoEh34nMD4qFkGZeoD42P4AcKSJ454ZQWfGqK5g5Bvf53QCUEb51OudcpYvdlrYTOEKueILYqYNhhYwnChlWs+v5SVI/DTlYmFioH55YgVKTxiyPx0DskK71A8njQG0X2YWPe3LXDnhrT5/AJkEZAYZkrkYohPYVe6Q9+Cvc21Qech57fpxSBVzBR+Aglk43csjM07gJQGHWAPgGgWU//3pkVZhLK/uiQI4n+AkuRLt7AyJS6/+lk3Wy98HP5BWAh07YbcO0IYVNSUa40HRjlDv07NWsF9FOtiilvOc2Fp9YKbka7ujT8MP12iCcBFtorNM0m7QSh5elJvMhm/WBtWqA8OaGOThzKk1u3VjjqSVFD4jHD5fAkwYaBvr00Gu1a4DuOZA86Ashyr1mczf8T3C4eHJ3khMdcAtwPQR3c3qAPP93cyKB1mOp7X+/Xy2QFX2eTVp/oDU8I+nB53bURU/oq29twcnEm2GUXA7dfgsGblpEnlZMSodbWm411z+Rn/1PcSkM9cQ5oniX1e/4lBFJ6lwrq46pQdS4/FS/iPfduxKVF8jwrUTLp0YlDD1WucOFk848T9ivGuT+zYYSkyJ15Orw3LvmGVFx8XlZ+ROMm7rS6/S/EwPtGFTE49AIr/5+nJy1GxGzhCWLyuAkIAmx9XtFIUoNGi1euL/AbYuyls1l+IrJoYl4JYJecoe484IyveUdwnR+mBO+giZpNex0qGsi0X5h7x/g0/08tloEC8hi0NlEXeFGVChZZh7SCc11rtBdrZmnwBAoszb+plQAipceyRgJIgiPw0t3TTBditahJZcLDwYfYf5ZiJY9OJqdMleqoTDluRbIYUxv5pRlHs4chUfuuJg7U+C5e4hROngHYv2ykFkQHE9ePM4vB8YkjK+iwSIE8YQGPPzaEaMtmJLuL/gaj4eUpVI6c7brYOK5sXg/02HAiSfMfk+bSSIGeX0DQdGbplxfccb9F/6T38S7837cMhbt/94AdNThRu439ke3kJx+pRJldQL13UdiVtQHh1Rb+3Ews505/V9Imn4+lZyByop/130j+PuMvcXzglCHiGI4HjuiuwWELcC1jZEqvrhWGglEnTxNX57J28PSUn8O+LkpApMadPz/zvjSK78oplUD2ExKSBc4s9wrnIrtV2UXim9HcNGtyPQkk9PpXgT78O2BVGyahYpGLT68py0bbpFH0oIJwVI2T7hTJgE8s4AMi0rmYLO1vB7XVkwYOdcwfE3XfQuCCJkvYhGEG63U+MB9peB00B+LL4lk4KP2OtbxWG9r7MH248WQsUyfarhw1T+RDQhg7g78y1JwwZ5x3ueSp5iETThqIeD7/LIQ2+AhgY4X6R9u1/tp6xxEsmEQc6nI5N3cfCEf7HpGzPtCijnF+g5aH+HjnNf8TifrYViRS2rl9+2J37EuqqZodOkB94eKKyrHDwVNe2BNus6Q9K7OTYBkctryj2oAzfOvX1bdyn/GdhIqny4ZYc8i3lksaitzQCghmWVdmmFKz8wjZ51Gd/SIBy5SbqwK3k3MAc18iSyHw4FI+g2neRgA5UW6n/x7lxuqJM50j1irHtk8CdpR1/E+iGjuYiR7xZRZwasOgMAeGJgzGgUq6BhUCzEEbFbspYx4EiSS8oTc48+1HiSIRNOQ/3VPvo8QgbkoEy3H9JsRsVN6nK6csPoum3eOImgSrm0uxr05RqH7YEeuEsFEX1TTgRAhopBoMcTwXc64EQseJ0VK61Q9W6diYxSCIkN0ZwWgeEfeIHzy/wv8njXIyhSXys01wGdFsvBrYlXegFlSYxo0N+/K/KorH/oqbwDEs0EhNswmwmnJpzxFUJQSdrurNIJOvYVa54SIYdstrvnxuo2YpiA55mluCcalAh/oHRf0V+Y/p72vMxrQsQM5Fxfg29JBLUNztbeoksxmMHjKeR/2GS2ecE+YUOKJ7S1MQkB+iqCO7iKw1xpvPdeZa8EerF7UTcwERoTjs4P/56OPDDL5LHusrjqprKQCPmnEi7CTnM2quJSkR1KMpdB2eDuAnfZ0f0as18fRplvRHIHOyUgYuzi5pXiM7/ZX4tl2Kr86BppOmvR7N8EYsYfC8diokC+R3SF/1H/LSwKr1P9lP5AuAueVPUMKUIiQ7+yZbp3TKa84NUsd5PlM2p53FnqCR+3h7hngDGMXvDzNnzGueMFlpzhAuVnrJr/34+MGHxXjxHzEKntPadAmX6eRW4ZWkPtn1eznn90btTUH5+O5XxtK6t7XqswFdciNAB/QVAK5W8PhSBYG1Hsx2FeCPgCDGwgU34jlVAWaDVgTXuwoEvLLZxzRdNqxBjRjP5Z0hn8M20ENeLjSkiyLWG9isi19ni0WjgRkSR/iJdvuZjqdS/Ht1XK/2UCB3+DXuclv3Dq1HdjsohugB4uKpYuqegVqvrS6uA2ZxYs42d3kzfFhMcJAPRc7l3VFhRJyj+nK0p/9YynKjzDJp1sQkWFbt2cZQeE1xV64UdeOxgxqEcxyhhL1kkwqpZXOvfgfTs5HKc7HzcZdLOIF6w+i05SzO3M07D4EuFp4ZekJQM5WD94kmcWmouo2oUBBnDQDpZnhPN7p8ObNiPaDWBuNez47yb+6CcSm23oBq4JRSuGJm4fSuooZxxBC160+pk6GCHO6kX78rBYHahWp5S60K8k2BkpTDP5M0C7u/KsDI1R0JLtjyHa1OPrNK23xoNJk4bswnr1Wv46znGMUCf9k+O8hzratTT9z9aFZG1PJ02+lpGBRyMdC2Sq0ezql5B04aWFSTbakCktujSqjs9yM92H++DXj+oKGNXfGDEdV+OxwBAlrx44NUBSwBP0wnNfMduMtPv83+WzcDY91j6/oK6UXAFLCZmqbEKGT5K+ZGGdxKoybFkF4jdSfHXRiY90krhBt4n21+TQbkQ0gGSnPLGuvlLNWFpG7sSO1nW49gE9eMKFTbha0GCHUyzuQqhfgYQ575fLSXJ6k1jfzjo4JwW5i9I8wt6bP2eX8iVZY99eAsWuldGrLAoirQE+Gg8dlpuuuoeVvKNMKjCjjQbpEH7bUjKeJILKlNjfFc0CFlN3zaYQd/HnMhZndvjWLBRhVSzatv/UezUezk2vIETS7W825E6d5oOzYDIXrHW27cj/xUJL70AUWjgXQm6Y+OHhvDrYvjMoLgY82BgDPfgn28JpC02CwRnryGxEhXlQyBDfVpiEPva1+dkTp9nmE2rIW1HgF1y7xri+cLJAa1mJnrw1+XW91jeaBpoc6vpuQ4s54aDg8pkAmUQnxWL4FRgxCyRnXTm6qCWNCCDfDn6v+aIZdkBEgaRiapt48GI0hGTvl+CcYMz9aYw8fmajKB+BR0zXIAa86nNabOGFzAWxmACnGEeTHGuaLGr9GPdiZqutJZZ+/JOP4Z6n5gi2mVaLA/Xr9RS2XQlNpUv7kxIE00X2gtgCX/Gm1wFUVUMQ3OxC066g/4HfueC86lI1P6trmnI1Kj4pRtNnIkK4EVtiXCT/8a0HdQriXZC6y88d0gwLK51cE1ss1mMyuq5U3VhRn92oGOtc6rNQVt8gz8dOIemSB4NRrhI1U/7/Wo0RiLarhUiPUoPBkWB+JBUPKsgbt2seM9iJ8Zf+RrJ5Nq4fH+XNLi8A7+PSblPina+bxXz2RoP7RG3nf3n19K3XWBSp5B+xW/A/SoiQLpKJR3bonh/8iZbrRxWsFhb02Run70dGkzdP5Ay1lQlPXsb1KH19ccBmUF2opN7SNimrv6c5PNaMbUMxBjXakQ+qt340aMiA8Znb5cAcdsgbzOIp6k+Oyu+yVSsHzCwPOdLKvxSxHthEXUyRNOdxRdognkkOTF2OVX2MUGVe32+uKCSSbVy4ZZCn6E5x7L72SeIkyhvrv4CT+G9uTQP/Xr4A/EcOj8/N/1+ZlPpOgORS/3k3fVF5oUEzW3WXYBksVz4afMcp+4xf0PCKdZ5i5RnCBcCQbBUw6O7AUrMBCQ4DkzMiHCvecxtR9uD4CLhgmyczLxaTfirMB3l0ReuwuMk1/uRWOkkzGgw3vq0Ib+Qp2qNDIML/yTWeOBRhvq5GtvvqmG1xXmTEg8LxsTrxBYZTieGtXEY1Ju4HFFROc64yKLtkqTqA72/bWaGsgqZuCElyTeNKHn8gdHpLvcOYupOSXu9NQIgPb7nSG2/FNQWIVCABSLC5vwzhYEYZQBwC+WhtmfuuXNFmGV5/Y1UuC6F0kaWxRrlKSPiCeAuiIYV4Q2MfS37mz9i2pq21vzN7UvmkGDSYz7nT/kT+6POAN7RNO23qG664RpD/JzFlPfflHnDtM7IjwTpZCjIFt13yj28f/7SlOrTpUQAr2AAA";
+    const SLC_BRIDGE_URI = "data:image/webp;base64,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";
+
+    document.getElementById("slcHeaderLogo").src = SLC_LOGO_URI;
+    document.getElementById("slcWatermarkImg").src = SLC_LOGO_URI;
+
+    const BRIDGE_IMG = new Image();
+    let bridgeImgReady = false;
+    BRIDGE_IMG.onload = () => { bridgeImgReady = true; drawGraph(); };
+    BRIDGE_IMG.src = SLC_BRIDGE_URI;
+
+    // Official 5-Tier SLC Cosmic Mastery Star SVG Emblems
+    const COSMIC_SVGS = {
+      1: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="48" r="44" fill="#14233C" stroke="#F7C334" stroke-width="3"/><ellipse cx="48" cy="48" rx="33" ry="12" transform="rotate(-24 48 48)" stroke="#FB923C" stroke-width="2.2" stroke-dasharray="5 4"/><ellipse cx="48" cy="48" rx="27" ry="10" transform="rotate(20 48 48)" stroke="#F7C334" stroke-width="2"/><circle cx="48" cy="48" r="20" fill="#EA580C" fill-opacity="0.45"/><circle cx="48" cy="48" r="13" fill="#F7C334"/><circle cx="45" cy="45" r="4.5" fill="#FFFFFF"/></svg>`,
+      2: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="48" r="44" fill="#0F2038" stroke="#7DD3FC" stroke-width="3"/><circle cx="48" cy="48" r="26" fill="#38BDF8" fill-opacity="0.3"/><path d="M48 12 L53 41 L82 48 L53 55 L48 84 L43 55 L14 48 L43 41 Z" fill="#E0F2FE"/><circle cx="48" cy="48" r="9" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/></svg>`,
+      3: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="48" r="44" fill="#1F172A" stroke="#F7C334" stroke-width="3"/><polygon points="48,10 55,33 75,20 62,41 86,48 62,55 75,76 55,63 48,86 41,63 21,76 34,55 10,48 34,41 21,20 41,33" fill="#F7C334"/><circle cx="48" cy="48" r="11" fill="#FFFFFF"/><circle cx="48" cy="48" r="5.5" fill="#EA580C"/></svg>`,
+      4: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="48" r="44" fill="#10223E" stroke="#38BDF8" stroke-width="3"/><line x1="20" y1="18" x2="76" y2="78" stroke="#BAE6FD" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="48" cy="48" rx="34" ry="12" transform="rotate(-32 48 48)" stroke="#38BDF8" stroke-width="2.2"/><ellipse cx="48" cy="48" rx="34" ry="12" transform="rotate(32 48 48)" stroke="#F7C334" stroke-width="2.2"/><circle cx="48" cy="48" r="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/></svg>`,
+      5: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="48" r="44" fill="#0B192E" stroke="#F7C334" stroke-width="3.5"/><circle cx="48" cy="48" r="28" fill="#F7C334" fill-opacity="0.24"/><ellipse cx="48" cy="48" rx="36" ry="12.5" transform="rotate(-18 48 48)" stroke="#F7C334" stroke-width="4"/><circle cx="48" cy="48" r="16.5" fill="#040912" stroke="#F7C334" stroke-width="2.4"/><path d="M18 57 Q48 69 78 39" stroke="#FFF8D6" stroke-width="2.4" stroke-linecap="round"/></svg>`
+    };
+
+    for (let s = 1; s <= 5; s++) {
+      document.getElementById("embNav" + s).innerHTML = COSMIC_SVGS[s];
+    }
+
+    // =========================================================================
+    // 1. SIMULATOR STATE & STRICT 5-STEP PROGRESSION
+    // =========================================================================
+    const TIER_INFO = [
+      { step: 1, name: "Protostar",    stars: "★",     bloom: "REMEMBER & UNDERSTAND" },
+      { step: 2, name: "White Dwarf",  stars: "★★",    bloom: "APPLY" },
+      { step: 3, name: "Supernova",    stars: "★★★",   bloom: "ANALYZE (SPOT THE FLAW)" },
+      { step: 4, name: "Neutron Star", stars: "★★★★",  bloom: "EVALUATE (INEQUALITIES)" },
+      { step: 5, name: "Black Hole",   stars: "★★★★★", bloom: "CREATE (HOTS ENGINEERING)" }
+    ];
+
+    const STEP_DEFAULTS = {
+      1: { a: 1,     h: -1,   k: -4 },
+      2: { a: 1,     h: 1,    k: -3 },
+      3: { a: 2,     h: -3,   k: -5 },
+      4: { a: 1,     h: 1,    k: -4 },
+      5: { a: -0.75, h: -1.5, k: 2.5 }
+    };
+
+    // =========================================================================
+    // TUTOR CONFIG: PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
+    // (Must end with /exec — deploy as Execute as: Me, Who has access: Anyone)
+    // =========================================================================
+    const GOOGLE_SHEETS_WEB_APP_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    const STORAGE_KEY = "slc_kssm_f4_ch2_quadratic_console_v2";
+
+    function generateSessionId() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const datePart = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+      const randPart = Math.random().toString(36).substring(2, 6).toUpperCase();
+      return `SLC-Q2-${datePart}-${randPart}`;
+    }
+
+    function getDefaultState() {
+      return {
+        sessionId: generateSessionId(),
+        startedAt: new Date().toISOString(),
+        lastSyncedAt: "",
+        studentName: "",
+        classGroup: "",
+        step: 1,
+        unlockedUpTo: 1, // Strict sequential locking: 1 -> 2 -> 3 -> 4 -> 5
+        starsEarned: 0,
+        // Quadratic parameters: f(x) = a(x - h)^2 + k
+        a: 1,
+        h: -1,
+        k: -4,
+        showAxis: true,
+        showRoots: true,
+        ineqOp: "gte", // gte, lte, gt, lt
+        draggingVertex: false,
+        hoverVertex: false,
+        // Step 1 progress
+        step1GraphHit: false,
+        step1Obs: "",
+        step1Done: false,
+        // Step 2 progress (3 discriminant cases)
+        discHits: { pos: false, zero: false, neg: false },
+        step2Obs: "",
+        step2Done: false,
+        // Step 3 progress (3 Spot-the-Flaw cases + diagnostic wrong attempts)
+        activeFlawIdx: 0,
+        flawsSolved: [false, false, false],
+        flawWrongAttempts: [0, 0, 0],
+        flawFirstWrong: ["", "", ""],
+        step3Done: false,
+        // Step 4 progress (Inequality -1 <= x <= 3 for f(x) >= 0)
+        step4GraphHit: false,
+        step4Curve: "",
+        step4Obs: "",
+        step4Done: false,
+        // Step 5 progress (Bridge alignment + Boat clearance HOTS check + diagnostics)
+        step5ArchAligned: false,
+        step5QuizSolved: false,
+        bridgeWrongAttempts: 0,
+        bridgeFirstWrong: "",
+        step5Done: false
+      };
+    }
+
+    const state = getDefaultState();
+
+    // =========================================================================
+    // 2. MATHEMATICAL HELPERS & FORMATTING (TRUE MINUS SIGN '−')
+    // =========================================================================
+    function fmtNum(n) {
+      const clean = Math.abs(n) < 1e-9 ? 0 : Number(n.toFixed(2));
+      return clean < 0 ? "−" + Math.abs(clean) : String(clean);
+    }
+
+    function getExpandedCoeffs(a, h, k) {
+      const b = -2 * a * h;
+      const c = a * h * h + k;
+      const delta = b * b - 4 * a * c; // equals -4ak
+      return { a, b, c, delta };
+    }
+
+    function formatVertexEq(a, h, k) {
+      if (Math.abs(a) < 1e-9) return `f(x) = ${fmtNum(k)}  [Linear]`;
+      let aStr = "";
+      if (Math.abs(a - 1) < 1e-9) aStr = "";
+      else if (Math.abs(a + 1) < 1e-9) aStr = "−";
+      else aStr = fmtNum(a);
+
+      let xPart = "";
+      if (Math.abs(h) < 1e-9) {
+        xPart = "x²";
+      } else if (h > 0) {
+        xPart = `(x − ${fmtNum(h)})²`;
+      } else {
+        xPart = `(x + ${fmtNum(Math.abs(h))})²`;
+      }
+
+      let kPart = "";
+      if (Math.abs(k) > 1e-9) {
+        kPart = k > 0 ? ` + ${fmtNum(k)}` : ` − ${fmtNum(Math.abs(k))}`;
+      }
+      return `f(x) = ${aStr}${xPart}${kPart}`;
+    }
+
+    function formatGeneralEq(a, h, k) {
+      const { b, c } = getExpandedCoeffs(a, h, k);
+      if (Math.abs(a) < 1e-9) return `f(x) = ${fmtNum(k)}`;
+
+      let aStr = Math.abs(a - 1) < 1e-9 ? "x²" : (Math.abs(a + 1) < 1e-9 ? "−x²" : `${fmtNum(a)}x²`);
+      let bStr = "";
+      if (Math.abs(b) > 1e-9) {
+        const absB = Math.abs(b);
+        const coeff = Math.abs(absB - 1) < 1e-9 ? "" : fmtNum(absB);
+        bStr = b > 0 ? ` + ${coeff}x` : ` − ${coeff}x`;
+      }
+      let cStr = "";
+      if (Math.abs(c) > 1e-9) {
+        cStr = c > 0 ? ` + ${fmtNum(c)}` : ` − ${fmtNum(Math.abs(c))}`;
+      }
+      return `f(x) = ${aStr}${bStr}${cStr}`;
+    }
+
+    function getRealRoots(a, h, k) {
+      if (Math.abs(a) < 1e-9) return [];
+      const ratio = -k / a;
+      if (ratio < -1e-9) return [];
+      if (Math.abs(ratio) <= 1e-9) return [h];
+      const d = Math.sqrt(ratio);
+      const r1 = h - d, r2 = h + d;
+      return r1 <= r2 ? [r1, r2] : [r2, r1];
+    }
+
+    function getInequalitySolutionText() {
+      const { a } = state;
+      const op = state.ineqOp;
+      if (Math.abs(a) < 1e-9) return "Set a ≠ 0 for a quadratic inequality";
+      const roots = getRealRoots(a, state.h, state.k);
+      const wantAbove = op === "gte" || op === "gt";
+      const inclusive = op === "gte" || op === "lte";
+
+      if (roots.length === 0) {
+        const alwaysPos = a > 0; // since no roots, entire curve has sign of a
+        return (wantAbove === alwaysPos) ? "All real x (x ∈ ℝ)" : "No real solution (∅)";
+      }
+      if (roots.length === 1) {
+        const r = fmtNum(roots[0]);
+        if (a > 0) {
+          if (op === "gte") return "All real x";
+          if (op === "gt") return `x ≠ ${r}`;
+          if (op === "lte") return `x = ${r}`;
+          return "No solution";
+        } else {
+          if (op === "lte") return "All real x";
+          if (op === "lt") return `x ≠ ${r}`;
+          if (op === "gte") return `x = ${r}`;
+          return "No solution";
+        }
+      }
+
+      const r1 = fmtNum(roots[0]), r2 = fmtNum(roots[1]);
+      // Between roots, f(x) has OPPOSITE sign to a!
+      const isSingleInterval = (a > 0 && !wantAbove) || (a < 0 && wantAbove);
+      if (isSingleInterval) {
+        return inclusive ? `${r1} ≤ x ≤ ${r2}` : `${r1} < x < ${r2}`;
+      } else {
+        return inclusive ? `x ≤ ${r1}  or  x ≥ ${r2}` : `x < ${r1}  or  x > ${r2}`;
+      }
+    }
+
+    // =========================================================================
+    // 3. RETINA CANVAS GRAPH & BRIDGE VIEWPORT RENDERER (EXACT 1:1 SQUARE GRID)
+    // =========================================================================
+    const canvas = document.getElementById("quadCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function getCoordBounds() {
+      // Exact 4:3 aspect ratio in both modes -> 100% true 1:1 square grid!
+      if (state.step === 5) {
+        return { xMin: -5.5, xMax: 5.5, yMin: -3.25, yMax: 5.0 }; // 11 x 8.25 = 4:3
+      }
+      return { xMin: -7.2, xMax: 7.2, yMin: -5.4, yMax: 5.4 };   // 14.4 x 10.8 = 4:3
+    }
+
+    function getTransform(w, h) {
+      const b = getCoordBounds();
+      const unitX = w / (b.xMax - b.xMin);
+      const unitY = h / (b.yMax - b.yMin);
+      const unit = Math.min(unitX, unitY);
+      const ox = -b.xMin * unit + (w - (b.xMax - b.xMin) * unit) * 0.5;
+      const oy = b.yMax * unit + (h - (b.yMax - b.yMin) * unit) * 0.5;
+      return {
+        unit, ox, oy, b,
+        toPx: (mx) => ox + mx * unit,
+        toPy: (my) => oy - my * unit,
+        toMx: (px) => (px - ox) / unit,
+        toMy: (py) => (oy - py) / unit
+      };
+    }
+
+    function drawGraph() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10) return;
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      const w = rect.width, h = rect.height;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const tf = getTransform(w, h);
+      const mono = getComputedStyle(document.documentElement).getPropertyValue("--slc-font-mono");
+
+      // 1. STEP 5 PHOTOREALISTIC PARABOLIC ARCH BRIDGE BACKDROP (CALIBRATED TO (-4,0), (0,4), (4,0))
+      if (state.step === 5 && bridgeImgReady) {
+        ctx.save();
+        // Measured arch span in image: 0.7218*imgW centered at 0.5018*imgW
+        // Measured arch height in image: 0.2990*imgH from crown (0.2730*imgH) to deck (0.5720*imgH)
+        const drawW = (8 * tf.unit) / 0.7218;
+        const drawH = (4 * tf.unit) / 0.2990;
+        const drawX = tf.toPx(0) - 0.5018 * drawW;
+        const drawY = tf.toPy(0) - 0.5720 * drawH;
+        ctx.globalAlpha = 0.84;
+        ctx.drawImage(BRIDGE_IMG, drawX, drawY, drawW, drawH);
+        // Subtle dark blueprint tint so math coordinates & curve pop crisply
+        ctx.fillStyle = "rgba(5, 13, 26, 0.28)";
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+      }
+
+      // 2. STEP 4 INEQUALITY SHADED X-INTERVAL BANDS
+      if (state.step === 4 && Math.abs(state.a) > 1e-9) {
+        const wantAbove = state.ineqOp === "gte" || state.ineqOp === "gt";
+        ctx.save();
+        // Shade vertical columns where f(x) satisfies inequality
+        ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
+        const stepPx = 3;
+        for (let px = 0; px < w; px += stepPx) {
+          const mx = tf.toMx(px);
+          const my = state.a * (mx - state.h) * (mx - state.h) + state.k;
+          const ok = wantAbove ? my >= -1e-6 : my <= 1e-6;
+          if (ok) {
+            const pyCurve = Math.max(0, Math.min(h, tf.toPy(my)));
+            const pyAxis = tf.toPy(0);
+            const topY = Math.min(pyCurve, pyAxis);
+            const boxH = Math.abs(pyCurve - pyAxis);
+            ctx.fillRect(px, topY, stepPx, Math.max(2, boxH));
+          }
+        }
+        ctx.restore();
+      }
+
+      // 3. CARTESIAN GRIDLINES & AXES
+      ctx.save();
+      ctx.lineWidth = 1;
+      const xStart = Math.ceil(tf.b.xMin), xEnd = Math.floor(tf.b.xMax);
+      const yStart = Math.ceil(tf.b.yMin), yEnd = Math.floor(tf.b.yMax);
+
+      ctx.strokeStyle = state.step === 5 ? "rgba(226, 232, 240, 0.15)" : "rgba(148, 163, 184, 0.14)";
+      for (let gx = xStart; gx <= xEnd; gx++) {
+        const px = tf.toPx(gx);
+        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+      }
+      for (let gy = yStart; gy <= yEnd; gy++) {
+        const py = tf.toPy(gy);
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
+      }
+
+      // Main X and Y Axes
+      const axisX0 = tf.toPx(0), axisY0 = tf.toPy(0);
+      ctx.strokeStyle = "rgba(226, 232, 240, 0.65)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(0, axisY0); ctx.lineTo(w, axisY0);
+      ctx.moveTo(axisX0, 0); ctx.lineTo(axisX0, h);
+      ctx.stroke();
+
+      // Axis Numbers
+      ctx.fillStyle = "rgba(203, 213, 225, 0.78)";
+      ctx.font = "600 10.5px " + mono;
+      ctx.textAlign = "center";
+      for (let gx = xStart; gx <= xEnd; gx++) {
+        if (gx === 0) continue;
+        ctx.fillText(gx < 0 ? "−" + Math.abs(gx) : String(gx), tf.toPx(gx), axisY0 + 14);
+      }
+      ctx.textAlign = "right";
+      for (let gy = yStart; gy <= yEnd; gy++) {
+        if (gy === 0) continue;
+        ctx.fillText(gy < 0 ? "−" + Math.abs(gy) : String(gy), axisX0 - 6, tf.toPy(gy) + 3.5);
+      }
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#94A3B8";
+      ctx.fillText("y", axisX0 + 6, 14);
+      ctx.fillText("x", w - 14, axisY0 - 7);
+      ctx.restore();
+
+      // 4. STEP 5 BRIDGE TARGET RINGS ((-4,0), (0,4), (4,0)) + BOAT CLEARANCE LASER
+      if (state.step === 5) {
+        const targets = [
+          { x: -4, y: 0, lbl: "Left Pier (−4, 0)" },
+          { x: 0,  y: 4, lbl: "Crown (0, 4)" },
+          { x: 4,  y: 0, lbl: "Right Pier (4, 0)" }
+        ];
+        targets.forEach((tg) => {
+          const tx = tf.toPx(tg.x), ty = tf.toPy(tg.y);
+          const fVal = state.a * (tg.x - state.h) * (tg.x - state.h) + state.k;
+          const hit = Math.abs(fVal - tg.y) < 0.05 && Math.abs(state.a) > 1e-6;
+          const vertexOnTarget = Math.hypot(state.h - tg.x, state.k - tg.y) < 0.25;
+
+          ctx.save();
+          ctx.strokeStyle = hit ? "#4ADE80" : "#F7C334";
+          ctx.fillStyle = hit ? "rgba(74, 222, 128, 0.24)" : "rgba(247, 195, 52, 0.18)";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.arc(tx, ty, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          if (!vertexOnTarget) {
+            ctx.font = "700 10.5px " + mono;
+            const text = hit ? tg.lbl + " ✓" : tg.lbl;
+            const bw = ctx.measureText(text).width + 12;
+            const bx = Math.min(Math.max(6, tx - bw * 0.5), w - bw - 6);
+            const by = ty - 31;
+            ctx.fillStyle = "rgba(7, 17, 31, 0.85)";
+            ctx.beginPath(); ctx.roundRect(bx, by, bw, 18, 4); ctx.fill();
+            ctx.fillStyle = hit ? "#86EFAC" : "#FFF8D6";
+            ctx.fillText(text, bx + 6, by + 13);
+          }
+          ctx.restore();
+        });
+
+        // Show boat clearance measurement line at x = 2 once arch is aligned
+        if (state.step5ArchAligned) {
+          const bx = tf.toPx(2), by0 = tf.toPy(0), by3 = tf.toPy(3);
+          ctx.save();
+          ctx.strokeStyle = "#38BDF8";
+          ctx.lineWidth = 2.4;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(bx, by0); ctx.lineTo(bx, by3); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#38BDF8";
+          ctx.beginPath(); ctx.arc(bx, by3, 5, 0, Math.PI * 2); ctx.fill();
+
+          ctx.font = "700 10.5px " + mono;
+          const bTxt = state.step5QuizSolved ? "x = 2 → y = 3 (30 m) ✓" : "Boat edge x = 2 (y = ?)";
+          const pillW = ctx.measureText(bTxt).width + 14;
+          const pillX = bx - pillW - 8;
+          const pillY = (by0 + by3) * 0.5 - 10;
+          ctx.fillStyle = "rgba(7, 17, 31, 0.88)";
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.roundRect(pillX, pillY, pillW, 20, 5); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#BAE6FD";
+          ctx.fillText(bTxt, pillX + 7, pillY + 14);
+          ctx.restore();
+        }
+      }
+
+      // 5. STEP 1 GHOST TARGET RING AT (2, 4)
+      if (state.step === 1 && !state.step1GraphHit) {
+        const tx = tf.toPx(2), ty = tf.toPy(4);
+        ctx.save();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.85)";
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(tx, ty, 11, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#BAE6FD";
+        ctx.font = "700 10.5px " + mono;
+        ctx.fillText("Target (2, 4), a = −1", tx + 14, ty + 4);
+        ctx.restore();
+      }
+
+      // 6. AXIS OF SYMMETRY (x = h)
+      if (state.showAxis && Math.abs(state.a) > 1e-9) {
+        const hx = tf.toPx(state.h);
+        ctx.save();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.72)";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath(); ctx.moveTo(hx, 0); ctx.lineTo(hx, h); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#7DD3FC";
+        ctx.font = "700 10.5px " + mono;
+        ctx.fillText(`x = ${fmtNum(state.h)}`, hx + 6, 26);
+        ctx.restore();
+      }
+
+      // 7. PARABOLA CURVE f(x) = a(x - h)^2 + k
+      ctx.save();
+      ctx.beginPath();
+      for (let px = -4; px <= w + 4; px += 2) {
+        const mx = tf.toMx(px);
+        const my = state.a * (mx - state.h) * (mx - state.h) + state.k;
+        const py = tf.toPy(my);
+        if (px === -4) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      const isLinearTrap = Math.abs(state.a) < 1e-9;
+      // Soft outer glow
+      ctx.strokeStyle = isLinearTrap ? "rgba(220, 38, 38, 0.35)" : "rgba(247, 195, 52, 0.28)";
+      ctx.lineWidth = 7;
+      ctx.stroke();
+      // Main crisp stroke
+      ctx.strokeStyle = isLinearTrap ? "#EF4444" : "#F7C334";
+      ctx.lineWidth = 3.2;
+      if (state.step === 4 && (state.ineqOp === "gt" || state.ineqOp === "lt")) {
+        ctx.setLineDash([7, 5]);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // 8. ROOTS & Y-INTERCEPT PINS
+      if (state.showRoots) {
+        const { c } = getExpandedCoeffs(state.a, state.h, state.k);
+        // y-intercept (0, c)
+        if (c >= tf.b.yMin && c <= tf.b.yMax) {
+          const yx = tf.toPx(0), yy = tf.toPy(c);
+          ctx.save();
+          ctx.fillStyle = "#A78BFA";
+          ctx.strokeStyle = "#07111F";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(yx, yy, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
+
+        // x-intercepts (roots)
+        const roots = getRealRoots(state.a, state.h, state.k);
+        roots.forEach((rt) => {
+          const rx = tf.toPx(rt), ry = tf.toPy(0);
+          ctx.save();
+          ctx.fillStyle = "#4ADE80";
+          ctx.strokeStyle = "#07111F";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(rx, ry, 5.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          // Skip redundant root coordinate text in Step 5 when sitting right on Left/Right Pier badges
+          const onPier = state.step === 5 && (Math.abs(rt + 4) < 0.25 || Math.abs(rt - 4) < 0.25);
+          if (!onPier) {
+            ctx.fillStyle = "#86EFAC";
+            ctx.font = "700 10.5px " + mono;
+            ctx.fillText(`(${fmtNum(rt)}, 0)`, rx - 18, ry - 10);
+          }
+          ctx.restore();
+        });
+      }
+
+      // 9. STEP 4 LIVE SOLUTION NUMBER-LINE OVERLAY
+      if (state.step === 4) {
+        ctx.save();
+        const barW = Math.min(w - 24, 340);
+        const barX = 12, barY = h - 38;
+        ctx.fillStyle = "rgba(7, 17, 31, 0.88)";
+        ctx.strokeStyle = state.step4GraphHit ? "#4ADE80" : "rgba(56, 189, 248, 0.55)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(barX, barY, barW, 28, 7);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = state.step4GraphHit ? "#86EFAC" : "#E2E8F0";
+        ctx.font = "700 11.5px " + mono;
+        ctx.fillText("Shaded Range: " + getInequalitySolutionText(), barX + 10, barY + 18);
+        ctx.restore();
+      }
+
+      // 10. DRAGGABLE GLOWING VERTEX HANDLE V(h, k)
+      const vx = tf.toPx(state.h), vy = tf.toPy(state.k);
+      ctx.save();
+      const haloR = (state.draggingVertex || state.hoverVertex) ? 16 : 12;
+      ctx.fillStyle = "rgba(247, 195, 52, 0.25)";
+      ctx.beginPath(); ctx.arc(vx, vy, haloR, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "#F7C334";
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(vx, vy, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Crisp Vertex Tag
+      const tagTxt = isLinearTrap
+        ? "a = 0 (STRAIGHT LINE!)"
+        : `${state.a > 0 ? "MIN" : "MAX"} V(${fmtNum(state.h)}, ${fmtNum(state.k)})`;
+      ctx.font = "700 11px " + mono;
+      const tw = ctx.measureText(tagTxt).width + 14;
+      const tx = Math.min(Math.max(8, vx - tw * 0.5), w - tw - 8);
+      const ty = state.a >= 0 ? Math.min(h - 32, vy + 12) : Math.max(8, vy - 32);
+
+      ctx.fillStyle = isLinearTrap ? "#991B1B" : "#07111F";
+      ctx.strokeStyle = isLinearTrap ? "#FCA5A5" : "#F7C334";
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.roundRect(tx, ty, tw, 21, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#FFF8D6";
+      ctx.fillText(tagTxt, tx + 7, ty + 14.5);
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 4. DIRECT VERTEX DRAGGING ON CANVAS (MOUSE & TOUCH, SNAPS TO 0.5)
+    // =========================================================================
+    function getPointerPos(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return { px: clientX - rect.left, py: clientY - rect.top, w: rect.width, h: rect.height };
+    }
+
+    canvas.addEventListener("pointerdown", (evt) => {
+      const { px, py, w, h } = getPointerPos(evt);
+      const tf = getTransform(w, h);
+      const dist = Math.hypot(px - tf.toPx(state.h), py - tf.toPy(state.k));
+      if (dist <= 26) {
+        state.draggingVertex = true;
+        canvas.classList.add("dragging");
+        canvas.setPointerCapture(evt.pointerId);
+        evt.preventDefault();
+      }
+    });
+
+    canvas.addEventListener("pointermove", (evt) => {
+      const { px, py, w, h } = getPointerPos(evt);
+      const tf = getTransform(w, h);
+      if (!state.draggingVertex) {
+        const near = Math.hypot(px - tf.toPx(state.h), py - tf.toPy(state.k)) <= 24;
+        if (near !== state.hoverVertex) { state.hoverVertex = near; drawGraph(); }
+        return;
+      }
+      const snapH = Math.max(-5, Math.min(5, Math.round(tf.toMx(px) * 2) / 2));
+      const snapK = Math.max(-5, Math.min(5, Math.round(tf.toMy(py) * 2) / 2));
+      if (snapH !== state.h || snapK !== state.k) {
+        state.h = snapH;
+        state.k = snapK;
+        document.getElementById("slH").value = state.h;
+        document.getElementById("slK").value = state.k;
+        onParametersChanged(true);
+      }
+    });
+
+    function endDrag() {
+      if (state.draggingVertex) {
+        state.draggingVertex = false;
+        canvas.classList.remove("dragging");
+        drawGraph();
+      }
+    }
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    // =========================================================================
+    // 5. GOAL EVALUATION, TELEMETRY & STRICT SEQUENTIAL STEP LOCKING
+    // =========================================================================
+    function scrollToConsoleTop() {
+      const banner = document.getElementById("missionBanner");
+      if (banner) {
+        const y = banner.getBoundingClientRect().top + window.scrollY - 82;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    }
+
+    function showLockToast(msg) {
+      const t = document.getElementById("lockToast");
+      t.textContent = "🔒 " + msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function evaluateLiveGoals(userMoved = false) {
+      const { a, h, k } = state;
+      const { delta } = getExpandedCoeffs(a, h, k);
+
+      // Step 1 Goal: Maximum curve a = -1 and Vertex (2, 4)
+      if (state.step === 1 && Math.abs(a + 1) < 1e-6 && Math.abs(h - 2) < 1e-6 && Math.abs(k - 4) < 1e-6) {
+        state.step1GraphHit = true;
+      }
+
+      // Step 2 Goal: Hit all 3 discriminant states while interacting (a != 0)
+      if (state.step === 2 && userMoved && Math.abs(a) > 1e-6) {
+        if (delta > 0.01) state.discHits.pos = true;
+        else if (Math.abs(delta) <= 0.01) state.discHits.zero = true;
+        else if (delta < -0.01) state.discHits.neg = true;
+      }
+
+      // Step 4 Goal: Shaded solution of f(x) >= 0 is -1 <= x <= 3
+      if (state.step === 4 && state.ineqOp === "gte" && a < -1e-6) {
+        const roots = getRealRoots(a, h, k);
+        if (roots.length === 2 && Math.abs(roots[0] - (-1)) < 0.03 && Math.abs(roots[1] - 3) < 0.03) {
+          state.step4GraphHit = true;
+          state.step4Curve = `a=${fmtNum(a)}, h=${fmtNum(h)}, k=${fmtNum(k)}`;
+        }
+      }
+
+      // Step 5 Goal: Arch passes through (-4, 0), (0, 4), (4, 0) -> a = -0.25, h = 0, k = 4
+      if (state.step === 5 && Math.abs(a - (-0.25)) < 1e-6 && Math.abs(h) < 1e-6 && Math.abs(k - 4) < 1e-6) {
+        state.step5ArchAligned = true;
+      }
+    }
+
+    function onParametersChanged(userMoved = false) {
+      evaluateLiveGoals(userMoved);
+      updateTelemetryUI();
+      updateStepContextUI();
+      drawGraph();
+    }
+
+    function updateTelemetryUI() {
+      const { a, h, k } = state;
+      const { c, delta } = getExpandedCoeffs(a, h, k);
+
+      const vEq = formatVertexEq(a, h, k);
+      const gEq = formatGeneralEq(a, h, k);
+      document.getElementById("topEqReadout").textContent = vEq;
+      document.getElementById("teleVertexEq").textContent = vEq;
+      document.getElementById("teleGeneralEq").textContent = gEq;
+
+      document.getElementById("lblA").textContent = fmtNum(a);
+      document.getElementById("lblH").textContent = fmtNum(h);
+      document.getElementById("lblK").textContent = fmtNum(k);
+
+      const shapeHint = document.getElementById("aShapeHint");
+      if (Math.abs(a) < 1e-9) {
+        shapeHint.textContent = "(a = 0 • Straight Line!)";
+        shapeHint.style.color = "var(--slc-red)";
+      } else if (a > 0) {
+        shapeHint.textContent = "(a > 0 • Smile / Min)";
+        shapeHint.style.color = "var(--slc-slate)";
+      } else {
+        shapeHint.textContent = "(a < 0 • Frown / Max)";
+        shapeHint.style.color = "var(--slc-slate)";
+      }
+
+      document.getElementById("teleTurnLbl").textContent =
+        Math.abs(a) < 1e-9 ? "NO TURNING POINT" : (a > 0 ? "MIN POINT V(h, k)" : "MAX POINT V(h, k)");
+      document.getElementById("teleVertexVal").textContent = `(${fmtNum(h)}, ${fmtNum(k)})`;
+      document.getElementById("teleAxisVal").textContent = Math.abs(a) < 1e-9 ? "None" : `x = ${fmtNum(h)}`;
+
+      const discEl = document.getElementById("teleDiscVal");
+      if (Math.abs(a) < 1e-9) {
+        discEl.textContent = "N/A (a = 0)";
+        discEl.style.color = "#FCA5A5";
+      } else if (delta > 0.01) {
+        discEl.textContent = `+${fmtNum(delta)} (2 Real)`;
+        discEl.style.color = "#4ADE80";
+      } else if (Math.abs(delta) <= 0.01) {
+        discEl.textContent = `0 (1 Equal)`;
+        discEl.style.color = "#F7C334";
+      } else {
+        discEl.textContent = `${fmtNum(delta)} (No Real)`;
+        discEl.style.color = "#FCA5A5";
+      }
+
+      const roots = getRealRoots(a, h, k);
+      const rTxt = roots.length === 0
+        ? "No x-roots"
+        : (roots.length === 1 ? `x = ${fmtNum(roots[0])}` : `x = ${fmtNum(roots[0])}, ${fmtNum(roots[1])}`);
+      document.getElementById("teleRootsVal").textContent = `${rTxt} | c = ${fmtNum(c)}`;
+    }
+
+    function updateLadderAndStars() {
+      const doneArr = [state.step1Done, state.step2Done, state.step3Done, state.step4Done, state.step5Done];
+      state.starsEarned = doneArr.filter(Boolean).length;
+      document.getElementById("starWalletBadge").textContent = `★ ${state.starsEarned} / 5 MASTERY STARS`;
+
+      if (state.step1Done) state.unlockedUpTo = Math.max(state.unlockedUpTo, 2);
+      if (state.step2Done) state.unlockedUpTo = Math.max(state.unlockedUpTo, 3);
+      if (state.step3Done) state.unlockedUpTo = Math.max(state.unlockedUpTo, 4);
+      if (state.step4Done) state.unlockedUpTo = Math.max(state.unlockedUpTo, 5);
+
+      for (let s = 1; s <= 5; s++) {
+        const btn = document.getElementById("navStep" + s);
+        const icon = document.getElementById("iconStep" + s);
+        const locked = s > state.unlockedUpTo;
+        const done = doneArr[s - 1];
+
+        btn.classList.toggle("locked", locked);
+        btn.classList.toggle("completed", done && !locked);
+        btn.classList.toggle("active", state.step === s);
+
+        if (locked) icon.textContent = "🔒";
+        else if (done) icon.textContent = "✓";
+        else if (state.step === s) icon.textContent = "●";
+        else icon.textContent = "○";
+      }
+    }
+
+    // =========================================================================
+    // 6. STEP-BY-STEP CONTENT & MISSION BANNER UPDATER
+    // =========================================================================
+    const STEP_CONFIGS = {
+      1: {
+        bloom: "STEP 1 • ★ PROTOSTAR (UNDERSTAND)",
+        instruction: "Drag the glowing yellow vertex <strong>V(h, k)</strong> to <strong>(2, 4)</strong> and slide <strong>a</strong> to <strong>−1</strong>. Then scroll down to write your observation!",
+        checklist: "Set Shape slider a = −1 (Frown / Maximum) and place Vertex V(h, k) at (2, 4). Notice the sign inside the bracket (x − 2)²!",
+        obsQ: "Your Observation (Step 1): How did changing a to −1 affect the parabola, and why does h = +2 appear as (x − 2)²?",
+        btnLabel: "Save & Unlock Step 2 (★★ White Dwarf) →"
+      },
+      2: {
+        bloom: "STEP 2 • ★★ WHITE DWARF (APPLY)",
+        instruction: "Move the parabola to trigger all <strong>3 Discriminant Root Cases</strong> (<strong>Δ &gt; 0</strong>, <strong>Δ = 0</strong>, and <strong>Δ &lt; 0</strong>). Then scroll down to record your observation!",
+        checklist: "Adjust h, k, or a (with a ≠ 0) until all 3 Root Target boxes on the right turn green (2 Real Roots, 1 Tangent Root, and No Real Roots).",
+        obsQ: "Your Observation (Step 2): How does the parabola's position relative to the x-axis tell you if b² − 4ac is positive, zero, or negative?",
+        btnLabel: "Save & Unlock Step 3 (★★★ Supernova) →"
+      },
+      3: {
+        bloom: "STEP 3 • ★★★ SUPERNOVA (SPOT THE FLAW)",
+        instruction: "Catch <strong>3 classic SPM quadratic traps</strong>! Click <strong>↑ Show Curve on Graph</strong> for each case on the right, then select the exact mistake."
+      },
+      4: {
+        bloom: "STEP 4 • ★★★★ NEUTRON STAR (INEQUALITIES)",
+        instruction: "With <strong>f(x) ≥ 0</strong> shaded, adjust the parabola until the shaded range equals the single closed interval <strong>−1 ≤ x ≤ 3</strong>! Then record your observation below.",
+        checklist: "Keep f(x) ≥ 0 active and make the Shaded Range bar at the bottom of the graph display: −1 ≤ x ≤ 3.",
+        obsQ: "Your Observation (Step 4): Why did 'a' have to be negative for f(x) ≥ 0 to form a single closed range (−1 ≤ x ≤ 3)?",
+        btnLabel: "Save & Unlock Step 5 (★★★★★ Black Hole) →"
+      },
+      5: {
+        bloom: "STEP 5 • ★★★★★ BLACK HOLE (HOTS BRIDGE DESIGN)",
+        instruction: "Align your quadratic curve onto the <strong>Golden Arch Bridge</strong> piers at <strong>(−4, 0)</strong> &amp; <strong>(4, 0)</strong> and crown <strong>(0, 4)</strong>, then solve the boat clearance check below!"
+      }
+    };
+
+    function updateStepContextUI() {
+      const s = state.step;
+      const cfg = STEP_CONFIGS[s];
+
+      document.getElementById("bannerHeroEmblem").innerHTML = COSMIC_SVGS[s];
+      document.getElementById("bannerBloomTag").textContent = cfg.bloom;
+      document.getElementById("bannerInstruction").innerHTML = cfg.instruction;
+
+      // Visibility of step-specific panels
+      document.getElementById("step2DiscChecklist").classList.toggle("show", s === 2);
+      document.getElementById("step3FlawCard").classList.toggle("show", s === 3);
+      document.getElementById("ineqBar").classList.toggle("show", s === 4);
+      document.getElementById("missionCheckSection").style.display = s === 3 ? "none" : "block";
+      document.getElementById("mcObsBody").style.display = (s === 1 || s === 2 || s === 4) ? "block" : "none";
+      document.getElementById("mcBridgeBody").style.display = s === 5 ? "block" : "none";
+      document.getElementById("bannerScrollBtn").style.display = s === 3 ? "none" : "inline-block";
+
+      const goalPill = document.getElementById("bannerGoalPill");
+      const banner = document.getElementById("missionBanner");
+      const simStatus = document.getElementById("mcSimStatus");
+
+      if (s === 1) {
+        const hit = state.step1GraphHit;
+        goalPill.textContent = hit ? "✓ GRAPH GOAL LOCKED!" : "GOAL: a = −1 & VERTEX (2, 4)";
+        goalPill.classList.toggle("ok", hit);
+        banner.classList.toggle("goal-hit", hit);
+        simStatus.textContent = hit ? "Graph Goal: Verified ✓" : "Graph Goal: Set a = −1 & V(2, 4)";
+        document.getElementById("mcStepBadge").textContent = "STEP 1 CHECK";
+        document.getElementById("mcTitle").textContent = "Record Your Observation to Earn ★ Protostar";
+        document.getElementById("mcChecklistText").textContent = cfg.checklist;
+        document.getElementById("mcObsQuestion").textContent = cfg.obsQ;
+        document.getElementById("saveAndUnlockBtn").textContent = cfg.btnLabel;
+      }
+
+      else if (s === 2) {
+        const hitsCount = [state.discHits.pos, state.discHits.zero, state.discHits.neg].filter(Boolean).length;
+        const hitAll = hitsCount === 3;
+        document.getElementById("discTargetsCount").textContent = `${hitsCount} / 3 HIT`;
+        [
+          ["Pos", state.discHits.pos],
+          ["Zero", state.discHits.zero],
+          ["Neg", state.discHits.neg]
+        ].forEach(([key, ok]) => {
+          document.getElementById("discItem" + key).classList.toggle("done", ok);
+          document.getElementById("discIcon" + key).textContent = ok ? "✓" : "○";
+        });
+
+        goalPill.textContent = hitAll ? "✓ ALL 3 ROOT TYPES VERIFIED!" : `ROOT CASES HIT: ${hitsCount} / 3`;
+        goalPill.classList.toggle("ok", hitAll);
+        banner.classList.toggle("goal-hit", hitAll);
+        simStatus.textContent = hitAll ? "Graph Goal: 3/3 Verified ✓" : `Graph Goal: ${hitsCount}/3 Root Types Hit`;
+        document.getElementById("mcStepBadge").textContent = "STEP 2 CHECK";
+        document.getElementById("mcTitle").textContent = "Record Your Observation to Earn ★★ White Dwarf";
+        document.getElementById("mcChecklistText").textContent = cfg.checklist;
+        document.getElementById("mcObsQuestion").textContent = cfg.obsQ;
+        document.getElementById("saveAndUnlockBtn").textContent = cfg.btnLabel;
+      }
+
+      else if (s === 3) {
+        const solvedCount = state.flawsSolved.filter(Boolean).length;
+        goalPill.textContent = solvedCount === 3 ? "✓ 3/3 FLAWS DIAGNOSED!" : `FLAWS DIAGNOSED: ${solvedCount} / 3`;
+        goalPill.classList.toggle("ok", solvedCount === 3);
+        banner.classList.toggle("goal-hit", solvedCount === 3);
+      }
+
+      else if (s === 4) {
+        const hit = state.step4GraphHit;
+        goalPill.textContent = hit ? "✓ RANGE −1 ≤ x ≤ 3 LOCKED!" : "GOAL: f(x) ≥ 0 ON −1 ≤ x ≤ 3";
+        goalPill.classList.toggle("ok", hit);
+        banner.classList.toggle("goal-hit", hit);
+        simStatus.textContent = hit ? "Graph Goal: Verified ✓" : "Graph Goal: Match −1 ≤ x ≤ 3";
+        document.getElementById("mcStepBadge").textContent = "STEP 4 CHECK";
+        document.getElementById("mcTitle").textContent = "Record Your Observation to Earn ★★★★ Neutron Star";
+        document.getElementById("mcChecklistText").textContent = cfg.checklist;
+        document.getElementById("mcObsQuestion").textContent = cfg.obsQ;
+        document.getElementById("saveAndUnlockBtn").textContent = cfg.btnLabel;
+      }
+
+      else if (s === 5) {
+        const aligned = state.step5ArchAligned;
+        goalPill.textContent = state.step5Done
+          ? "★★★★★ BLACK HOLE MASTERY COMPLETE!"
+          : (aligned ? "✓ BRIDGE ARCH ALIGNED — SOLVE CLEARANCE BELOW!" : "GOAL: HIT (−4, 0), (0, 4) & (4, 0)");
+        goalPill.classList.toggle("ok", aligned);
+        banner.classList.toggle("goal-hit", state.step5Done);
+        document.getElementById("mcStepBadge").textContent = "STEP 5 HOTS FINALE";
+        document.getElementById("mcTitle").textContent = "Align Golden Arch Bridge & Verify Boat Clearance";
+        simStatus.textContent = aligned ? "Bridge Arch: Aligned ✓ (f(x) = −0.25x² + 4)" : "Bridge Arch: Not aligned yet";
+        const alignMsg = document.getElementById("bridgeAlignStatus");
+        if (aligned) {
+          alignMsg.style.color = "var(--slc-green)";
+          alignMsg.innerHTML = "<strong>✓ Arch Locked!</strong> Your equation <strong>f(x) = −0.25x² + 4</strong> matches the piers and crown!";
+        } else {
+          alignMsg.style.color = "var(--slc-slate)";
+          alignMsg.innerHTML = "Move vertex to <strong>(0, 4)</strong> and adjust <em>a</em> until the curve passes through <strong>(−4, 0)</strong> &amp; <strong>(4, 0)</strong>.";
+        }
+        document.getElementById("masteryTrophySection").classList.toggle("show", state.step5Done);
+      }
+
+      updateLadderAndStars();
+    }
+
+    function goToStep(stepNum) {
+      if (stepNum > state.unlockedUpTo) {
+        const lockMsgs = {
+          2: "Complete Step 1 (set a = −1, Vertex (2, 4) & save your observation) to unlock Step 2.",
+          3: "Complete Step 2 (hit all 3 discriminant root types & save your observation) to unlock Step 3.",
+          4: "Diagnose all 3 Spot-the-Flaw cases in Step 3 to unlock Step 4.",
+          5: "Complete Step 4 (match −1 ≤ x ≤ 3 for f(x) ≥ 0 & save your observation) to unlock Step 5."
+        };
+        showLockToast(lockMsgs[stepNum]);
+        return;
+      }
+
+      state.step = stepNum;
+      const def = STEP_DEFAULTS[stepNum];
+      // Load default mission starting curve unless already completed
+      if (
+        (stepNum === 1 && !state.step1GraphHit) ||
+        (stepNum === 2 && !state.step2Done) ||
+        (stepNum === 4 && !state.step4GraphHit) ||
+        (stepNum === 5 && !state.step5ArchAligned)
+      ) {
+        setCurve(def.a, def.h, def.k, false);
+      }
+
+      if (stepNum === 3) {
+        renderFlawCase(state.activeFlawIdx);
+        FLAW_CASES[state.activeFlawIdx].loadCurve();
+      }
+
+      if (stepNum === 4) {
+        state.ineqOp = "gte";
+        document.querySelectorAll(".ineq-op-btn").forEach((b) => b.classList.toggle("active", b.dataset.op === "gte"));
+      }
+
+      // Restore saved observation text into textarea
+      const obsInput = document.getElementById("stepObsInput");
+      if (stepNum === 1) obsInput.value = state.step1Obs;
+      else if (stepNum === 2) obsInput.value = state.step2Obs;
+      else if (stepNum === 4) obsInput.value = state.step4Obs;
+      document.getElementById("mcSaveHint").style.color = "var(--slc-slate)";
+      document.getElementById("mcSaveHint").textContent = "Complete the graph goal above & write your observation.";
+
+      updateTelemetryUI();
+      updateStepContextUI();
+      drawGraph();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setCurve(a, h, k, userMoved = false) {
+      state.a = a; state.h = h; state.k = k;
+      document.getElementById("slA").value = a;
+      document.getElementById("slH").value = h;
+      document.getElementById("slK").value = k;
+      onParametersChanged(userMoved);
+    }
+
+    document.querySelectorAll(".step-btn").forEach((btn) => {
+      btn.addEventListener("click", () => goToStep(Number(btn.dataset.step)));
+    });
+
+    // =========================================================================
+    // 7. SLIDERS, TOGGLES & OBSERVATION SAVING
+    // =========================================================================
+    document.getElementById("slA").addEventListener("input", (e) => {
+      state.a = Number(e.target.value);
+      onParametersChanged(true);
+    });
+    document.getElementById("slH").addEventListener("input", (e) => {
+      state.h = Number(e.target.value);
+      onParametersChanged(true);
+    });
+    document.getElementById("slK").addEventListener("input", (e) => {
+      state.k = Number(e.target.value);
+      onParametersChanged(true);
+    });
+
+    document.getElementById("togAxis").addEventListener("click", (e) => {
+      state.showAxis = !state.showAxis;
+      e.target.classList.toggle("active", state.showAxis);
+      drawGraph();
+    });
+    document.getElementById("togRoots").addEventListener("click", (e) => {
+      state.showRoots = !state.showRoots;
+      e.target.classList.toggle("active", state.showRoots);
+      drawGraph();
+    });
+    document.getElementById("resetMissionCurveBtn").addEventListener("click", () => {
+      const d = STEP_DEFAULTS[state.step];
+      setCurve(d.a, d.h, d.k, false);
+    });
+
+    document.querySelectorAll(".ineq-op-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.ineqOp = btn.dataset.op;
+        document.querySelectorAll(".ineq-op-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        onParametersChanged(true);
+      });
+    });
+
+    document.getElementById("bannerScrollBtn").addEventListener("click", () => {
+      document.getElementById("missionCheckSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("jumpBackToGraphBtn").addEventListener("click", scrollToConsoleTop);
+    document.getElementById("jumpToBridgeBtn").addEventListener("click", scrollToConsoleTop);
+
+    document.getElementById("stepObsInput").addEventListener("input", (e) => {
+      const v = e.target.value;
+      if (state.step === 1) state.step1Obs = v;
+      else if (state.step === 2) state.step2Obs = v;
+      else if (state.step === 4) state.step4Obs = v;
+      saveLocalState();
+    });
+
+    document.getElementById("saveAndUnlockBtn").addEventListener("click", () => {
+      const s = state.step;
+      const txt = (document.getElementById("stepObsInput").value || "").trim();
+      const hint = document.getElementById("mcSaveHint");
+
+      if (!requireStudentName(hint)) return;
+
+      if (s === 1 && !state.step1GraphHit) {
+        hint.style.color = "var(--slc-red)";
+        hint.textContent = "Hit the graph goal first: set a = −1 and drag vertex V to (2, 4)!";
+        scrollToConsoleTop();
+        return;
+      }
+      if (s === 2 && !(state.discHits.pos && state.discHits.zero && state.discHits.neg)) {
+        hint.style.color = "var(--slc-red)";
+        hint.textContent = "Trigger all 3 Discriminant Root Cases on the graph first!";
+        scrollToConsoleTop();
+        return;
+      }
+      if (s === 4 && !state.step4GraphHit) {
+        hint.style.color = "var(--slc-red)";
+        hint.textContent = "Match the shaded range −1 ≤ x ≤ 3 for f(x) ≥ 0 on the graph first!";
+        scrollToConsoleTop();
+        return;
+      }
+      if (txt.length < 5) {
+        hint.style.color = "var(--slc-red)";
+        hint.textContent = "Please write a short observation in your own words first.";
+        return;
+      }
+
+      if (s === 1) {
+        state.step1Obs = txt; state.step1Done = true;
+        updateLadderAndStars(); saveLocalState();
+        syncToGoogleSheet("Step 1 Completed");
+        goToStep(2);
+      } else if (s === 2) {
+        state.step2Obs = txt; state.step2Done = true;
+        updateLadderAndStars(); saveLocalState();
+        syncToGoogleSheet("Step 2 Completed");
+        goToStep(3);
+      } else if (s === 4) {
+        state.step4Obs = txt; state.step4Done = true;
+        updateLadderAndStars(); saveLocalState();
+        syncToGoogleSheet("Step 4 Completed");
+        goToStep(5);
+      }
+    });
+
+    // =========================================================================
+    // 8. STEP 3 — SPOT THE FLAW (3 CLASSIC SPM QUADRATIC TRAPS)
+    // =========================================================================
+    const FLAW_CASES = [
+      {
+        claim: "“For f(x) = 2(x + 3)² − 5, the minimum point is (3, −5) and the axis of symmetry is x = 3.”",
+        loadCurve: () => setCurve(2, -3, -5, false),
+        options: [
+          { id: "A", text: "Because a = 2 > 0, the turning point should be a maximum point at (3, −5)." },
+          { id: "B", text: "(x + 3)² means (x − (−3))², so h = −3! The minimum point is (−3, −5) and axis is x = −3." },
+          { id: "C", text: "The y-coordinate of the vertex must be multiplied by 2 to get −10." }
+        ],
+        correct: "B",
+        okMsg: "Spot on! Look at the graph: the vertex sits on the LEFT at (−3, −5) because (x + 3)² = (x − (−3))².",
+        errMsg: "Click '↑ Show Curve on Graph' and check which side of the y-axis the vertex V actually sits on!"
+      },
+      {
+        claim: "“Since f(x) = (x − 1)(x − 5) = (x − 3)² − 4 has roots 1 and 5, solving f(x) < 0 gives x < 1 or x > 5.”",
+        loadCurve: () => setCurve(1, 3, -4, false),
+        options: [
+          { id: "A", text: "f(x) < 0 means below the x-axis. Since the U-curve dips below the x-axis BETWEEN the roots, the answer is 1 < x < 5." },
+          { id: "B", text: "The roots of (x − 1)(x − 5) = 0 are actually −1 and −5." },
+          { id: "C", text: "f(x) < 0 has no real solution whenever Δ > 0." }
+        ],
+        correct: "A",
+        okMsg: "Exact SPM reasoning! Between x = 1 and x = 5, the curve dips below the x-axis, so 1 < x < 5.",
+        errMsg: "Look at the parabola between x = 1 and x = 5 on the graph — is the curve above or below the x-axis there?"
+      },
+      {
+        claim: "“Because f(x) = −(x − 1)² − 2 has vertex at y = −2 (below the x-axis), the curve will rise upward and cut the x-axis at 2 points.”",
+        loadCurve: () => setCurve(-1, 1, -2, false),
+        options: [
+          { id: "A", text: "It actually touches the x-axis at 1 single tangent point." },
+          { id: "B", text: "Since a = −1 < 0, (1, −2) is a MAXIMUM point! The curve opens downward below y = −2, so Δ = −8 < 0 (no real roots)." },
+          { id: "C", text: "It cuts the x-axis at x = 1 and x = −2." }
+        ],
+        correct: "B",
+        okMsg: "Brilliant! When a < 0 and k < 0, the peak is already below the x-axis and opens downward — zero real roots!",
+        errMsg: "Show Case 3 on the graph: does f(x) = −(x − 1)² − 2 open upward or downward?"
+      }
+    ];
+
+    function renderFlawCase(idx) {
+      state.activeFlawIdx = idx;
+      const c = FLAW_CASES[idx];
+
+      document.querySelectorAll(".flaw-tab").forEach((t, i) => {
+        t.classList.toggle("active", i === idx);
+        t.classList.toggle("solved", state.flawsSolved[i]);
+        t.textContent = state.flawsSolved[i] ? `CASE ${i + 1} ✓` : `CASE ${i + 1}`;
+      });
+
+      document.getElementById("flawClaimBox").textContent = c.claim;
+      const list = document.getElementById("flawOptList");
+      const fb = document.getElementById("flawFeedbackBox");
+      list.innerHTML = "";
+      fb.className = "feedback-box"; fb.textContent = "";
+
+      c.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span class="opt-letter">${opt.id}</span><span>${opt.text}</span>`;
+        if (state.flawsSolved[idx] && opt.id === c.correct) {
+          btn.classList.add("correct");
+          fb.className = "feedback-box ok";
+          fb.innerHTML = `<strong>✓ Verified:</strong> ${c.okMsg}`;
+        }
+        btn.addEventListener("click", () => {
+          list.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("correct", "wrong"));
+          if (opt.id === c.correct) {
+            btn.classList.add("correct");
+            const wasAllSolved = state.flawsSolved.every(Boolean);
+            state.flawsSolved[idx] = true;
+            fb.className = "feedback-box ok";
+            fb.innerHTML = `<strong>✓ Verified:</strong> ${c.okMsg}`;
+            const allSolved = state.flawsSolved.every(Boolean);
+            state.step3Done = allSolved;
+            document.getElementById("unlockStep4Btn").disabled = !allSolved;
+            document.getElementById("flawProgressLbl").textContent = `${state.flawsSolved.filter(Boolean).length} / 3 SOLVED`;
+            document.querySelectorAll(".flaw-tab").forEach((t, i) => {
+              t.classList.toggle("solved", state.flawsSolved[i]);
+              t.textContent = state.flawsSolved[i] ? `CASE ${i + 1} ✓` : `CASE ${i + 1}`;
+            });
+            updateStepContextUI();
+            saveLocalState();
+            if (allSolved && !wasAllSolved) {
+              syncToGoogleSheet("Step 3 Completed");
+            }
+          } else {
+            btn.classList.add("wrong");
+            if (!state.flawsSolved[idx]) {
+              state.flawWrongAttempts[idx] = (state.flawWrongAttempts[idx] || 0) + 1;
+              if (!state.flawFirstWrong[idx]) state.flawFirstWrong[idx] = opt.id;
+              saveLocalState();
+            }
+            fb.className = "feedback-box err";
+            fb.innerHTML = `<strong>Socratic Hint:</strong> ${c.errMsg}`;
+          }
+        });
+        list.appendChild(btn);
+      });
+
+      document.getElementById("flawProgressLbl").textContent = `${state.flawsSolved.filter(Boolean).length} / 3 SOLVED`;
+      document.getElementById("unlockStep4Btn").disabled = !state.flawsSolved.every(Boolean);
+    }
+
+    document.querySelectorAll(".flaw-tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        const idx = Number(t.dataset.case);
+        renderFlawCase(idx);
+        FLAW_CASES[idx].loadCurve();
+      });
+    });
+
+    document.getElementById("loadFlawBtn").addEventListener("click", () => {
+      FLAW_CASES[state.activeFlawIdx].loadCurve();
+      scrollToConsoleTop();
+    });
+
+    document.getElementById("unlockStep4Btn").addEventListener("click", () => goToStep(4));
+
+    // =========================================================================
+    // 9. STEP 5 — HOTS BRIDGE CLEARANCE QUIZ & 5-STAR MASTERY EXPORT
+    // =========================================================================
+    document.querySelectorAll("#bridgeQuizOpts .opt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const fb = document.getElementById("bridgeQuizFeedback");
+        document.querySelectorAll("#bridgeQuizOpts .opt-btn").forEach((b) => b.classList.remove("correct", "wrong"));
+
+        if (!state.step5ArchAligned) {
+          fb.className = "feedback-box err";
+          fb.innerHTML = "<strong>Align the bridge arch first!</strong> Set the curve on the graph to hit (−4, 0), (0, 4), and (4, 0) so you know the exact equation.";
+          scrollToConsoleTop();
+          return;
+        }
+
+        if (btn.dataset.ans === "30") {
+          btn.classList.add("correct");
+          const alreadyDone = state.step5Done;
+          state.step5QuizSolved = true;
+          state.step5Done = true;
+          fb.className = "feedback-box ok";
+          fb.innerHTML = "<strong>★★★★★ BLACK HOLE MASTERY UNLOCKED!</strong> Substituting x = 2 into f(x) = −0.25x² + 4 gives f(2) = −0.25(4) + 4 = 3.0 units = <strong>30 m</strong>!";
+          renderTrophyStars();
+          updateStepContextUI();
+          drawGraph();
+          saveLocalState();
+          if (!alreadyDone) {
+            syncToGoogleSheet("Step 5 Completed (5/5)");
+          }
+          setTimeout(() => {
+            document.getElementById("masteryTrophySection").scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 280);
+        } else {
+          btn.classList.add("wrong");
+          if (!state.step5QuizSolved) {
+            state.bridgeWrongAttempts = (state.bridgeWrongAttempts || 0) + 1;
+            if (!state.bridgeFirstWrong) state.bridgeFirstWrong = btn.dataset.ans + " m";
+            saveLocalState();
+          }
+          fb.className = "feedback-box err";
+          fb.innerHTML = "<strong>Check your substitution:</strong> With f(x) = −0.25x² + 4, substitute x = 2 → f(2) = −0.25(2)² + 4 = ? (Remember 1 unit = 10 m).";
+        }
+      });
+    });
+
+    function renderTrophyStars() {
+      const row = document.getElementById("trophyStarsRow");
+      row.innerHTML = TIER_INFO.map((t) => `
+        <div class="trophy-star-pill">
+          <div style="width: 34px; height: 34px; flex-shrink: 0;">${COSMIC_SVGS[t.step]}</div>
+          <div>
+            <div style="font-family: var(--slc-font-mono); font-size: 10px; color: var(--slc-yellow); font-weight: 700;">${t.stars} TIER ${t.step}</div>
+            <div style="font-weight: 700; font-size: 12.5px;">${t.name} ✓</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function buildStudentReportText() {
+      const name = (document.getElementById("studentNameInput").value || "SLC Student").trim();
+      return [
+        `★ SLC COSMIC MASTERY REPORT (5/5 STARS) ★`,
+        `Student: ${name}`,
+        `Topic: SPM Addmath F4 — Ch 2 Quadratic Functions`,
+        `----------------------------------------`,
+        `[Step 1 ★ Protostar] ${state.step1Obs}`,
+        `[Step 2 ★★ White Dwarf] ${state.step2Obs}`,
+        `[Step 3 ★★★ Supernova] 3/3 Spot-the-Flaw Cases Diagnosed ✓`,
+        `[Step 4 ★★★★ Neutron Star] ${state.step4Obs}`,
+        `[Step 5 ★★★★★ Black Hole] Bridge f(x) = -0.25x² + 4 aligned & 30 m boat clearance solved ✓`
+      ].join("\n");
+    }
+
+    document.getElementById("copyReportBtn").addEventListener("click", async () => {
+      const txt = buildStudentReportText();
+      const msg = document.getElementById("exportConfirmMsg");
+      try {
+        await navigator.clipboard.writeText(txt);
+        msg.style.display = "block";
+        msg.textContent = "✓ Copied! You can now paste your Mastery Report directly into Google Meet chat or WhatsApp.";
+      } catch (_) {
+        msg.style.display = "block";
+        msg.textContent = "Report ready: " + txt.replace(/\n/g, " | ");
+      }
+    });
+
+    document.getElementById("whatsappReportBtn").addEventListener("click", () => {
+      const txt = buildStudentReportText();
+      const url = "https://wa.me/601121081725?text=" + encodeURIComponent(txt);
+      window.open(url, "_blank", "noopener");
+    });
+
+    // =========================================================================
+    // 10. LOCALSTORAGE PERSISTENCE, GOOGLE SHEETS AUTO-SYNC & EXCEL CSV BACKUP
+    // =========================================================================
+    const topNameEl = document.getElementById("topStudentName");
+    const topGroupEl = document.getElementById("topClassGroup");
+    const bottomNameEl = document.getElementById("studentNameInput");
+    const syncPillEl = document.getElementById("syncStatusPill");
+
+    function getConfiguredEndpoint() {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = (params.get("endpoint") || "").trim();
+      if (fromUrl) return fromUrl;
+      return (GOOGLE_SHEETS_WEB_APP_URL || "").trim();
+    }
+
+    function isEndpointReady() {
+      const url = getConfiguredEndpoint();
+      return url.startsWith("https://script.google.com/") && !url.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT");
+    }
+
+    function setSyncPill(text, cls = "") {
+      syncPillEl.textContent = text;
+      syncPillEl.className = "sync-status-pill" + (cls ? " " + cls : "");
+    }
+
+    function saveLocalState() {
+      try {
+        const snapshot = {
+          sessionId: state.sessionId,
+          startedAt: state.startedAt,
+          lastSyncedAt: state.lastSyncedAt,
+          studentName: state.studentName,
+          classGroup: state.classGroup,
+          step: state.step,
+          unlockedUpTo: state.unlockedUpTo,
+          starsEarned: state.starsEarned,
+          a: state.a,
+          h: state.h,
+          k: state.k,
+          ineqOp: state.ineqOp,
+          step1GraphHit: state.step1GraphHit,
+          step1Obs: state.step1Obs,
+          step1Done: state.step1Done,
+          discHits: state.discHits,
+          step2Obs: state.step2Obs,
+          step2Done: state.step2Done,
+          activeFlawIdx: state.activeFlawIdx,
+          flawsSolved: state.flawsSolved,
+          flawWrongAttempts: state.flawWrongAttempts,
+          flawFirstWrong: state.flawFirstWrong,
+          step3Done: state.step3Done,
+          step4GraphHit: state.step4GraphHit,
+          step4Curve: state.step4Curve,
+          step4Obs: state.step4Obs,
+          step4Done: state.step4Done,
+          step5ArchAligned: state.step5ArchAligned,
+          step5QuizSolved: state.step5QuizSolved,
+          bridgeWrongAttempts: state.bridgeWrongAttempts,
+          bridgeFirstWrong: state.bridgeFirstWrong,
+          step5Done: state.step5Done
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+      } catch (_) {
+        // Ignore storage quota / privacy mode errors
+      }
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          Object.assign(state, saved);
+          if (!state.discHits) state.discHits = { pos: false, zero: false, neg: false };
+          if (!Array.isArray(state.flawsSolved)) state.flawsSolved = [false, false, false];
+          if (!Array.isArray(state.flawWrongAttempts)) state.flawWrongAttempts = [0, 0, 0];
+          if (!Array.isArray(state.flawFirstWrong)) state.flawFirstWrong = ["", "", ""];
+        }
+      } catch (_) {
+        // Start fresh if stored data is corrupted
+      }
+      // Allow tutor to prefill ?name=...&group=... in a link if desired
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("name") && !state.studentName) state.studentName = params.get("name").trim();
+      if (params.get("group") && !state.classGroup) state.classGroup = params.get("group").trim();
+
+      topNameEl.value = state.studentName || "";
+      bottomNameEl.value = state.studentName || "";
+      topGroupEl.value = state.classGroup || "";
+    }
+
+    function syncNameInputs(val) {
+      state.studentName = val;
+      if (topNameEl.value !== val) topNameEl.value = val;
+      if (bottomNameEl.value !== val) bottomNameEl.value = val;
+      topNameEl.classList.remove("input-attention");
+      saveLocalState();
+    }
+
+    topNameEl.addEventListener("input", (e) => syncNameInputs(e.target.value));
+    bottomNameEl.addEventListener("input", (e) => syncNameInputs(e.target.value));
+    topGroupEl.addEventListener("input", (e) => {
+      state.classGroup = e.target.value;
+      saveLocalState();
+    });
+
+    function requireStudentName(hintEl = null) {
+      const name = (state.studentName || topNameEl.value || "").trim();
+      if (name.length < 2) {
+        topNameEl.classList.add("input-attention");
+        if (hintEl) {
+          hintEl.style.color = "var(--slc-red)";
+          hintEl.textContent = "Please type your Student Name in the top bar first so your tutor can record your answers!";
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => topNameEl.focus(), 250);
+        return false;
+      }
+      state.studentName = name;
+      return true;
+    }
+
+    function buildSyncPayload(triggerEvent = "Manual Sync") {
+      const now = new Date();
+      const started = new Date(state.startedAt || now.toISOString());
+      const durationMins = Math.max(0.1, Number(((now - started) / 60000).toFixed(1)));
+      const discCount = [state.discHits.pos, state.discHits.zero, state.discHits.neg].filter(Boolean).length;
+      const flawsCount = state.flawsSolved.filter(Boolean).length;
+      const firstWrongStr = [0, 1, 2]
+        .map((i) => (state.flawFirstWrong[i] ? `C${i + 1}:${state.flawFirstWrong[i]}` : ""))
+        .filter(Boolean)
+        .join(", ") || "None";
+
+      return {
+        timestamp: now.toLocaleString("en-MY", { hour12: false }),
+        sessionId: state.sessionId,
+        studentName: (state.studentName || "Unnamed Student").trim(),
+        classGroup: (state.classGroup || "Unassigned").trim(),
+        starsEarned: state.starsEarned,
+        currentStep: state.step,
+        completionStatus: state.step5Done ? "Completed 5/5" : `In Progress (Step ${state.step})`,
+        durationMins: durationMins,
+        triggerEvent: triggerEvent,
+        s1GoalHit: state.step1GraphHit ? "Yes" : "No",
+        s1Observation: (state.step1Obs || "").trim(),
+        s2DiscCasesHit: `${discCount}/3`,
+        s2Observation: (state.step2Obs || "").trim(),
+        s3FlawsSolved: `${flawsCount}/3`,
+        s3Case1WrongTries: state.flawWrongAttempts[0] || 0,
+        s3Case2WrongTries: state.flawWrongAttempts[1] || 0,
+        s3Case3WrongTries: state.flawWrongAttempts[2] || 0,
+        s3FirstWrongChoices: firstWrongStr,
+        s4GoalHit: state.step4GraphHit ? "Yes" : "No",
+        s4CurveUsed: state.step4Curve || (state.step4GraphHit ? `a=${fmtNum(state.a)}, h=${fmtNum(state.h)}, k=${fmtNum(state.k)}` : ""),
+        s4Observation: (state.step4Obs || "").trim(),
+        s5ArchAligned: state.step5ArchAligned ? "Yes" : "No",
+        s5QuizSolved: state.step5QuizSolved ? "Yes" : "No",
+        s5QuizWrongTries: state.bridgeWrongAttempts || 0,
+        s5FirstWrongChoice: state.bridgeFirstWrong || "None"
+      };
+    }
+
+    async function syncToGoogleSheet(triggerEvent = "Auto-Sync", isManual = false) {
+      if (isManual && !requireStudentName()) return;
+      const endpoint = getConfiguredEndpoint();
+      const exportMsg = document.getElementById("exportConfirmMsg");
+
+      if (!isEndpointReady()) {
+        setSyncPill("⚙ Sheet URL Not Set (Saved Locally)", "warn");
+        if (isManual) {
+          alert("Google Sheet auto-sync URL is not configured yet.\n\nYour answers are safely saved in this browser. Click '⬇ Excel (.csv)' to download your report, or ask Cikgu Veezik to paste the Google Apps Script URL into GOOGLE_SHEETS_WEB_APP_URL.");
+        }
+        return;
+      }
+
+      const payload = buildSyncPayload(triggerEvent);
+      setSyncPill("⏳ Syncing to Sheet...", "syncing");
+
+      try {
+        // Use text/plain so the browser skips CORS OPTIONS preflight (required by Google Apps Script)
+        const resp = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        });
+
+        let ok = resp.ok;
+        try {
+          const data = await resp.json();
+          if (data && data.ok === false) ok = false;
+        } catch (_) {
+          // Opaque/redirected response fallback
+        }
+
+        if (ok) {
+          const tStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          state.lastSyncedAt = tStr;
+          saveLocalState();
+          setSyncPill(`✓ Synced to Sheet (${tStr})`, "synced");
+          if (isManual && exportMsg) {
+            exportMsg.style.display = "block";
+            exportMsg.textContent = `✓ Progress synced to Tutor Google Sheet at ${tStr}!`;
+          }
+          return;
+        }
+        throw new Error("Non-OK response");
+      } catch (_) {
+        // Fallback for local file:// origin where CORS response reading may be blocked
+        try {
+          await fetch(endpoint, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const tStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          state.lastSyncedAt = tStr;
+          saveLocalState();
+          setSyncPill(`✓ Sent to Sheet (${tStr})`, "synced");
+          if (isManual && exportMsg) {
+            exportMsg.style.display = "block";
+            exportMsg.textContent = `✓ Sent to Tutor Google Sheet at ${tStr}!`;
+          }
+        } catch (err2) {
+          setSyncPill("⚠ Offline — Saved Locally", "err");
+          if (isManual) {
+            alert("Could not reach the Google Sheet right now (offline or blocked network). Your progress is saved locally — you can use '⬇ Excel (.csv)' as a backup!");
+          }
+        }
+      }
+    }
+
+    function escapeCsvCell(val) {
+      const s = String(val === null || val === undefined ? "" : val);
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    function downloadCsvReport() {
+      if (!requireStudentName()) return;
+      const p = buildSyncPayload("CSV Export");
+      const headers = [
+        "Last_Updated", "Session_ID", "Student_Name", "Class_Group",
+        "Stars_Earned", "Current_Step", "Completion_Status", "Duration_Mins",
+        "S1_Goal_Hit", "S1_Observation",
+        "S2_Disc_Cases_Hit", "S2_Observation",
+        "S3_Flaws_Solved", "S3_Case1_WrongTries", "S3_Case2_WrongTries", "S3_Case3_WrongTries", "S3_FirstWrongChoices",
+        "S4_Goal_Hit", "S4_Curve_Used", "S4_Observation",
+        "S5_Arch_Aligned", "S5_Quiz_Solved", "S5_Quiz_WrongTries", "S5_FirstWrongChoice",
+        "Tutor_Status", "Misconception_Tag", "Tutor_Notes"
+      ];
+      const row = [
+        p.timestamp, p.sessionId, p.studentName, p.classGroup,
+        p.starsEarned, p.currentStep, p.completionStatus, p.durationMins,
+        p.s1GoalHit, p.s1Observation,
+        p.s2DiscCasesHit, p.s2Observation,
+        p.s3FlawsSolved, p.s3Case1WrongTries, p.s3Case2WrongTries, p.s3Case3WrongTries, p.s3FirstWrongChoices,
+        p.s4GoalHit, p.s4CurveUsed, p.s4Observation,
+        p.s5ArchAligned, p.s5QuizSolved, p.s5QuizWrongTries, p.s5FirstWrongChoice,
+        "Pending", "", ""
+      ];
+
+      // UTF-8 BOM ensures Microsoft Excel displays symbols (−, ², ≤, ≥, Δ) cleanly
+      const csvContent = "\uFEFF" + headers.map(escapeCsvCell).join(",") + "\r\n" + row.map(escapeCsvCell).join(",") + "\r\n";
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = p.studentName.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "") || "Student";
+      const dateStamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+      a.href = url;
+      a.download = `SLC_Ch2_Quadratic_${safeName}_${dateStamp}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("manualSyncBtn").addEventListener("click", () => syncToGoogleSheet("Manual Sync (Top Bar)", true));
+    document.getElementById("syncFinalBtn").addEventListener("click", () => syncToGoogleSheet("Final Sync (Trophy Bar)", true));
+    document.getElementById("downloadCsvBtn").addEventListener("click", downloadCsvReport);
+    document.getElementById("downloadCsvFinalBtn").addEventListener("click", downloadCsvReport);
+
+    document.getElementById("resetSessionBtn").addEventListener("click", () => {
+      if (!confirm("Start a brand new attempt? This will clear your saved local progress on this device.")) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      Object.assign(state, getDefaultState());
+      topNameEl.value = "";
+      topGroupEl.value = "";
+      bottomNameEl.value = "";
+      document.getElementById("stepObsInput").value = "";
+      document.getElementById("bridgeQuizFeedback").className = "feedback-box";
+      document.getElementById("bridgeQuizFeedback").textContent = "";
+      document.querySelectorAll("#bridgeQuizOpts .opt-btn").forEach((b) => b.classList.remove("correct", "wrong"));
+      setCurve(1, -1, -4, false);
+      updateLadderAndStars();
+      updateStepContextUI();
+      drawGraph();
+      setSyncPill(isEndpointReady() ? "☁️ Auto-Sync Ready" : "⚙ Sheet URL Not Set (Saved Locally)", isEndpointReady() ? "" : "warn");
+    });
+
+    // Resize listener & initial render (with localStorage restore)
+    window.addEventListener("resize", drawGraph);
+    loadLocalState();
+    setCurve(state.a, state.h, state.k, false);
+    updateLadderAndStars();
+    if (state.step === 3) renderFlawCase(state.activeFlawIdx);
+    if (state.step === 1) document.getElementById("stepObsInput").value = state.step1Obs || "";
+    else if (state.step === 2) document.getElementById("stepObsInput").value = state.step2Obs || "";
+    else if (state.step === 4) document.getElementById("stepObsInput").value = state.step4Obs || "";
+    if (state.step5Done) renderTrophyStars();
+    updateStepContextUI();
+    drawGraph();
+
+    if (state.lastSyncedAt) {
+      setSyncPill(`✓ Last Synced (${state.lastSyncedAt})`, "synced");
+    } else if (isEndpointReady()) {
+      setSyncPill("☁️ Auto-Sync Ready");
+    } else {
+      setSyncPill("⚙ Sheet URL Not Set (Saved Locally)", "warn");
+    }
+  </script>
+</body>
+</html>
